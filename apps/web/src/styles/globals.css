@@ -4,6 +4,14 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+ * Heading font stack: Inter for Latin, Mukta fallback so Devanagari
+ * (mr / hi locales) renders in the same weight treatment.
+ */
+.font-heading {
+  font-family: var(--font-baloo), Inter, var(--font-mukta), Mukta, sans-serif;
+}
+
 html {
   scroll-behavior: smooth;
 }

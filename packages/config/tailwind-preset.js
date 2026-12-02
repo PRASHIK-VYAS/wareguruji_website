@@ -36,7 +36,7 @@ module.exports = {
         },
       },
       fontFamily: {
-        heading: ['var(--font-baloo)', 'Inter', 'sans-serif'],
+        heading: ['var(--font-baloo)', 'Inter', 'var(--font-mukta)', 'Mukta', 'sans-serif'],
         body: ['var(--font-mukta)', 'Mukta', 'sans-serif'],
       },
       borderRadius: {
