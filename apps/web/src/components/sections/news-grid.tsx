@@ -25,7 +25,7 @@ export async function NewsGrid({ locale }: { locale: string }) {
     <section className="mx-auto max-w-7xl px-6 py-20 md:px-10">
       <SectionHeading title={t('title')} className="mx-auto text-center" />
       <div className="mt-10 grid gap-6 md:grid-cols-3">
-        {items.slice(0, 3).map((n) => (
+        {items.slice(0, 6).map((n) => (
           <article
             key={n.slug}
             className="overflow-hidden rounded-xl border border-border bg-white shadow-card"

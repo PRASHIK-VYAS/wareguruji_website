@@ -18,7 +18,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const innovations = await getTranslations({ locale, namespace: 'innovations' });
 
   return (
-    <>
+    <div className="home-page">
       <Hero locale={locale} />
       <PartnersStrip locale={locale} />
       <JalindarnagarStory locale={locale} />
@@ -30,6 +30,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <GalleryTeaser locale={locale} />
       <VideoBlock locale={locale} />
       <NewsGrid locale={locale} />
-    </>
+    </div>
   );
 }

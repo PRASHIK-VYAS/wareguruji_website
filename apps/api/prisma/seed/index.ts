@@ -303,9 +303,9 @@ async function seedBase() {
             eyebrow: L('जळिंदरनगर', 'Jalindarnagar', 'जलिंदरनगर'),
             title: L('एक शिक्षकाचे मॉडेल, अनेक शाळांसाठी', "One teacher's model, ready for many schools", 'एक शिक्षक का मॉडल, कई स्कूलों के लिए'),
             body: L(
-              'वेअर गुरुजी यांनी वाबळेवाडी नंतर जळिंदरनगर ZP शाळेत सात महिन्यांत आंतरराष्ट्रीय दर्जाची विद्यार्थी-केंद्रित शाळा उभी केली. डॉ. विजय भाटकर यांनी ही शाळा भारतातील पहिली कौशल्य शाळा म्हणून घोषित केली. समुदाय, शिक्षक आणि पालकांच्या सहभागाने परिसर, अध्यापन आणि कौशल्य शिक्षण एकत्र आले — हेच मिशन रयतेची शाळा इतर ZP शाळांसाठी उघडते.',
-              'After Wablewadi, Ware Guruji built an international-standard, student-centric ZP school at Jalindarnagar within seven months. Dr. Vijay Bhatkar announced it as India\'s first skill school. Community, teachers and parents shaped campus, pedagogy and skills together — the model Mission Raytechi Shala opens to every Maharashtra ZP school.',
-              'वाबलेवाड़ी के बाद वेअर गुरुजी ने जलिंदरनगर ZP स्कूल में सात महीनों में अंतरराष्ट्रीय स्तर का विद्यार्थी-केंद्रित स्कूल खड़ा किया। डॉ. विजय भाटकर ने इसे भारत का पहला कौशल स्कूल घोषित किया। समुदाय, शिक्षक और अभिभावकों ने परिसर, शिक्षण और कौशल को साथ जोड़ा — यही मॉडल मिशन रयतेची शाळा अन्य स्कूलों के लिए खोलती है।',
+              'वेअर गुरुजी आणि समुदायाने दाखवले की गावातील ZP शाळा जागतिक दर्जाची विद्यार्थी-केंद्रित शाळा बनू शकते. वाबळेवाडी नंतर जळिंदरनगर सुमारे सात महिन्यांत अशा परिसरात बदलले जिथे मुले थांबायला आवडते — करून शिकणे, कौशल्य सराव आणि सन्मानाने वाढ.\n\nडॉ. विजय भाटकर यांनी जळिंदरनगरला भारतातील पहिली कौशल्य शाळा म्हणून घोषित केले. शिक्षक, पालक आणि शेजारी यांनी वर्गखोल्या, मैदान, पाणी व्यवस्था आणि शाळेनंतरचे बॅच एकत्र उभारले. विषय मित्र, टॅब्लेट शिक्षण, योग आणि फाउंडेशन कार्यक्रम नियमित अभ्यासक्रमासोबत चालतात.\n\nमिशन रयतेची शाळा आता हेच शिक्षक-नेतृत्वाचे मॉडेल महाराष्ट्रातील अनेक ZP शाळांसाठी उघडते — पाच स्तंभ आणि दहा स्तरांवर टप्प्याटप्प्याने — जेणेकरून प्रत्येक गाव शाळा जगणे, शिकणे, साध्य करणे, वाढणे आणि कमावणे या ठिकाणाकडे जाऊ शकते.',
+              'Ware Guruji and the community showed that a village ZP school can become a world-class, student-centric school. After the Wablewadi journey, Jalindarnagar was rebuilt in about seven months into a campus where children want to stay — learning by doing, practicing skills, and growing with dignity.\n\nDr. Vijay Bhatkar announced Jalindarnagar as India’s first skill school. Teachers, parents and neighbours shaped classrooms, playgrounds, water systems and after-school batches together. Subject Friends, tablet learning, yoga and foundation programmes sit beside regular syllabus work.\n\nMission Raytechi Shala now opens that same teacher-led model to many Maharashtra ZP schools — step by step across five pillars and ten levels — so every village school can move from survival to a place of living, learning, achieving, growing and earning.',
+              'वेयर गुरुजी और समुदाय ने दिखाया कि गाँव का ZP स्कूल विश्व-स्तर का विद्यार्थी-केंद्रित स्कूल बन सकता है। वाबलेवाड़ी के बाद जलिंदरनगर लगभग सात महीनों में ऐसे परिसर में बदला जहाँ बच्चे रुकना चाहते हैं — करके सीखना, कौशल अभ्यास और सम्मान के साथ बढ़ना।\n\nडॉ. विजय भाटकर ने जलिंदरनगर को भारत का पहला कौशल स्कूल घोषित किया। शिक्षकों, अभिभावकों और पड़ोसियों ने कक्षाएँ, मैदान, पानी व्यवस्था और स्कूल-बाद बैच साथ खड़े किए। विषय मित्र, टैबलेट लर्निंग, योग और फाउंडेशन कार्यक्रम नियमित पाठ्यक्रम के साथ चलते हैं।\n\nमिशन रयतेची शाळा अब यही शिक्षक-नेतृत्व मॉडल महाराष्ट्र के कई ZP स्कूलों के लिए खोलती है — पाँच स्तंभ और दस स्तरों पर कदम-दर-कदम — ताकि हर गाँव स्कूल जीवन, सीखने, हासिल करने, बढ़ने और कमाने की जगह बन सके।',
             ),
             float: L(
               'भारतातील पहिली कौशल्य शाळा — डॉ. विजय भाटकर',
@@ -650,9 +650,8 @@ async function seedDemo() {
     });
   }
 
-  await prisma.newsPost.upsert({
-    where: { slug: 'jalindarnagar-skill-school' },
-    create: {
+  const newsPosts = [
+    {
       slug: 'jalindarnagar-skill-school',
       title: L(
         'जळिंदरनगर: भारतातील पहिली कौशल्य शाळा',
@@ -665,34 +664,84 @@ async function seedDemo() {
         'डॉ. विजय भाटकर द्वारा घोषित',
       ),
       body: L(
-        'ZP School Jalindarnagar ची कहाणी…',
-        'The story of ZP School Jalindarnagar…',
-        'जेपी स्कूल जलिंदरनगर की कहानी…',
+        'वेअर गुरुजी यांच्या नेतृत्वाखाली जळिंदरनगर ZP शाळेत सात महिन्यांत आंतरराष्ट्रीय दर्जाची विद्यार्थी-केंद्रित रचना उभी राहिली.',
+        'Under Ware Guruji’s leadership, ZP Jalindarnagar built an international-standard, student-centric school in seven months.',
+        'वेयर गुरुजी के नेतृत्व में जलिंदरनगर ZP स्कूल ने सात महीनों में अंतरराष्ट्रीय स्तर का विद्यार्थी-केंद्रित स्कूल खड़ा किया।',
       ),
       coverUrl: '/images/news/1.png',
-      publishedAt: new Date(),
-      isDemo: true,
     },
-    update: {
+    {
+      slug: 'mission-schools-join-drive',
       title: L(
-        'जळिंदरनगर: भारतातील पहिली कौशल्य शाळा',
-        'Jalindarnagar: India’s first skill school',
-        'जलिंदरनगर: भारत का पहला कौशल स्कूल',
+        'मिशन शाळा जोडणी मोहीम',
+        'Mission schools join drive',
+        'मिशन स्कूल जोड़ने का अभियान',
       ),
       excerpt: L(
-        'डॉ. विजय भाटकर यांनी घोषणा',
-        'Announced by Dr. Vijay Bhatkar',
-        'डॉ. विजय भाटकर द्वारा घोषित',
+        'जिल्ह्यातील ZP शाळांचे नोंदणी आवाहन',
+        'Call for ZP schools across districts to register',
+        'जिलों में ZP स्कूलों के पंजीकरण का आह्वान',
       ),
       body: L(
-        'वेअर गुरुजी यांच्या नेतृत्वाखाली जळिंदरनगर ZP शाळेत सात महिन्यांत आंतरराष्ट्रीय दर्जाची विद्यार्थी-केंद्रित रचना उभी राहिली. डॉ. विजय भाटकर यांनी ही शाळा भारतातील पहिली कौशल्य शाळा म्हणून घोषित केली. समुदाय, शिक्षक आणि पालकांच्या सहभागाने परिसर, अध्यापन आणि कौशल्य शिक्षण एकत्र आले — हेच मॉडेल मिशन रयतेची शाळा महाराष्ट्रातील इतर ZP शाळांसाठी उघडते.',
-        'Under Ware Guruji’s leadership, ZP Jalindarnagar built an international-standard, student-centric school in seven months. Dr. Vijay Bhatkar announced it as India’s first skill school. Community, teachers and parents shaped campus, pedagogy and skills together — the model Mission Raytechi Shala opens to every Maharashtra ZP school.',
-        'वेयर गुरुजी के नेतृत्व में जलिंदरनगर ZP स्कूल ने सात महीनों में अंतरराष्ट्रीय स्तर का विद्यार्थी-केंद्रित स्कूल खड़ा किया। डॉ. विजय भाटकर ने इसे भारत का पहला कौशल स्कूल घोषित किया।',
+        'मिशन रयतेची शाळा महाराष्ट्रातील ZP शाळांना पाच स्तंभ आणि दहा स्तरांवर सामील होण्यासाठी आमंत्रित करते.',
+        'Mission Raytechi Shala invites Maharashtra ZP schools to join across five pillars and ten levels.',
+        'मिशन रयतेची शाळा महाराष्ट्र के ZP स्कूलों को पाँच स्तंभ और दस स्तरों पर जुड़ने के लिए आमंत्रित करती है।',
       ),
-      coverUrl: '/images/news/1.png',
-      publishedAt: new Date(),
+      coverUrl: '/images/news/2.png',
     },
+    {
+      slug: 'teacher-training-cohort',
+      title: L(
+        'शिक्षक प्रशिक्षण कोहोर्ट',
+        'Teacher training cohort opens',
+        'शिक्षक प्रशिक्षण कोहोर्ट खुला',
+      ),
+      excerpt: L(
+        'अध्यापन पद्धती आणि शाळा विकास ट्रॅक',
+        'Teaching method and school-development tracks',
+        'शिक्षण विधि और स्कूल-विकास ट्रैक',
+      ),
+      body: L(
+        'अकादमीचे नवीन कोहोर्ट शिक्षकांना अध्यापन पद्धती, अभ्यासक्रम आणि शाळा विकास यावर सराव देतो.',
+        'The academy’s new cohort coaches teachers on teaching method, syllabus and school development.',
+        'अकादमी का नया कोहोर्ट शिक्षकों को शिक्षण विधि, पाठ्यक्रम और स्कूल विकास पर अभ्यास देता है।',
+      ),
+      coverUrl: '/images/news/3.png',
+    },
+  ];
+
+  // Remove dated demo article (was showing as ~30/11/2026) and free the home news slot
+  await prisma.newsPost.updateMany({
+    where: { slug: 'csr-partners-campus-day', deletedAt: null },
+    data: { deletedAt: new Date(), publishedAt: null },
   });
+
+  const newsDates = [
+    new Date('2026-12-02T10:00:00.000Z'),
+    new Date('2026-12-01T10:00:00.000Z'),
+    new Date('2026-11-28T10:00:00.000Z'),
+  ];
+
+  for (const [i, post] of newsPosts.entries()) {
+    const publishedAt = newsDates[i] ?? new Date('2026-12-01T10:00:00.000Z');
+    await prisma.newsPost.upsert({
+      where: { slug: post.slug },
+      create: {
+        ...post,
+        publishedAt,
+        isDemo: true,
+      },
+      update: {
+        title: post.title,
+        excerpt: post.excerpt,
+        body: post.body,
+        coverUrl: post.coverUrl,
+        publishedAt,
+        isDemo: true,
+        deletedAt: null,
+      },
+    });
+  }
 
   await prisma.campaign.upsert({
     where: { slug: 'sample-mission-drive' },

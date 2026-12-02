@@ -39,7 +39,7 @@ export async function Hero({ locale }: { locale: string }) {
   ];
 
   return (
-    <section className="relative">
+    <section className="relative mb-2">
       <div className="relative mx-4 mt-4 overflow-hidden rounded-xl md:mx-6 md:mt-6">
         <div className="relative min-h-[78vh]">
           <Image

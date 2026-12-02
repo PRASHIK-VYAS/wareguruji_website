@@ -1,7 +1,7 @@
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
-import { Inter, Mukta } from 'next/font/google';
+import { Baloo_2, Inter, Mukta } from 'next/font/google';
 import { routing } from '@/lib/i18n/routing';
 import { AppProviders } from '@/providers/app-providers';
 import { PageFrame } from '@/components/layout/frame';
@@ -13,6 +13,13 @@ import '@/styles/globals.css';
 const inter = Inter({
   subsets: ['latin'],
   variable: '--font-baloo',
+  display: 'swap',
+});
+
+const baloo2 = Baloo_2({
+  subsets: ['latin'],
+  weight: ['500', '600', '700', '800'],
+  variable: '--font-display',
   display: 'swap',
 });
 
@@ -40,7 +47,7 @@ export default async function LocaleLayout({
   const messages = await getMessages();
 
   return (
-    <html lang={locale} className={`${inter.variable} ${mukta.variable}`}>
+    <html lang={locale} className={`${inter.variable} ${baloo2.variable} ${mukta.variable}`}>
       <body>
         <NextIntlClientProvider messages={messages}>
           <AppProviders>

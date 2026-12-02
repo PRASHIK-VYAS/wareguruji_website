@@ -34,3 +34,74 @@ h4 {
 ::selection {
   background: var(--saffron-100);
 }
+
+/* Partners multi-row infinite marquee */
+@keyframes marquee-left {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marquee-right {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.animate-marquee-left {
+  animation-name: marquee-left;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.animate-marquee-right {
+  animation-name: marquee-right;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.partners-marquee-row:hover .animate-marquee-left,
+.partners-marquee-row:hover .animate-marquee-right {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-left,
+  .animate-marquee-right {
+    animation: none;
+  }
+}
+
+/* Home-only typography bump + Baloo 2 display */
+.home-page {
+  font-size: 1.0625rem;
+}
+
+.home-page .font-heading,
+.home-page h1,
+.home-page h2,
+.home-page h3,
+.home-page h4 {
+  font-family: var(--font-display), var(--font-mukta), Mukta, sans-serif;
+}
+
+.home-page h2 {
+  font-size: clamp(2rem, 1.4rem + 1.6vw, 3rem);
+  line-height: 1.15;
+}
+
+.home-page h3 {
+  font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.65rem);
+}
+
+.home-page p,
+.home-page li {
+  font-size: 1.0625rem;
+  line-height: 1.7;
+}
