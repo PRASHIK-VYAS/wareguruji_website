@@ -1,0 +1,16 @@
+{
+  "name": "@wareguruji/config",
+  "version": "0.1.0",
+  "private": true,
+  "main": "./tailwind-preset.js",
+  "exports": {
+    "./tailwind-preset": "./tailwind-preset.js",
+    "./tokens.css": "./tokens.css"
+  },
+  "scripts": {
+    "build": "echo \"config noop\"",
+    "lint": "echo \"lint ok\"",
+    "typecheck": "echo \"typecheck ok\"",
+    "test": "echo \"no tests\""
+  }
+}

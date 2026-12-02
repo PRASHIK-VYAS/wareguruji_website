@@ -1,0 +1,30 @@
+:root {
+  /* Primary — violet (reference primary) */
+  --green-900: #17161a; /* darkest neutral — dark surfaces, footer wordmark base */
+  --green-800: #201f25;
+  --green-700: #6d3bdb; /* primary violet — accents, active states, primary buttons */
+  --green-600: #6d3bdb;
+  --green-500: #7b52e0;
+  --green-100: #efeafb;
+  --green-50: #f7f5fd;
+  /* Accent on dark / logo */
+  --saffron-500: #6d3bdb;
+  --saffron-300: #b79bff;
+  --saffron-100: #efeafb;
+  /* Neutrals / surfaces */
+  --cream-50: #f4f2fb;
+  --cream-100: #ece9f6;
+  --ink-900: #17161a;
+  --ink-800: #25242b;
+  --ink-700: #35343d;
+  --ink-600: #6b6a75;
+  --border: #eceaf3;
+  --track: #ece9f4;
+  --rust-700: #4b4a55;
+  --radius-lg: 1.5rem;
+  --radius-md: 1rem;
+  --radius-sm: 0.625rem;
+  --radius-pill: 9999px;
+  --shadow-soft: 0 20px 45px rgba(23, 22, 26, 0.1);
+  --shadow-card: 0 10px 30px rgba(23, 22, 26, 0.06);
+}

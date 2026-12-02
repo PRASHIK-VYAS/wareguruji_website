@@ -1,0 +1,42 @@
+services:
+  api:
+    build:
+      context: ../..
+      dockerfile: apps/api/Dockerfile
+    env_file: ../../apps/api/.env
+    ports:
+      - "4000:4000"
+    depends_on:
+      - postgres
+      - redis
+  web:
+    build:
+      context: ../..
+      dockerfile: apps/web/Dockerfile
+    env_file: ../../apps/web/.env
+    ports:
+      - "3000:3000"
+    depends_on:
+      - api
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: wareguruji
+      POSTGRES_PASSWORD: wareguruji
+      POSTGRES_DB: wareguruji
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+  redis:
+    image: redis:7-alpine
+  nginx:
+    image: nginx:1.27-alpine
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+    ports:
+      - "80:80"
+    depends_on:
+      - web
+      - api
+
+volumes:
+  pgdata:

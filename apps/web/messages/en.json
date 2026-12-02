@@ -1,0 +1,146 @@
+{
+  "nav": {
+    "home": "Home",
+    "about": "About Us",
+    "jalindarnagar": "Jalindarnagar model",
+    "schools": "Mission schools",
+    "gallery": "Gallery",
+    "news": "News",
+    "training": "Training",
+    "partners": "Partners",
+    "join": "Join the Mission",
+    "login": "Login",
+    "contact": "Contact",
+    "account": "Account",
+    "videos": "Videos",
+    "documents": "Documents"
+  },
+  "hero": {
+    "eyebrow": "Mission Raytechi Shala",
+    "headline": "School is a place of living and learning",
+    "sub": "Any Maharashtra school can grow into a student-centric school like Jalindarnagar — through 10 levels.",
+    "cta": "Join the Mission"
+  },
+  "stats": {
+    "schools": "Schools joined",
+    "districts": "Districts",
+    "students": "Students reached",
+    "teachers": "Teachers",
+    "demoNote": "Includes demo seed data"
+  },
+  "story": {
+    "eyebrow": "Jalindarnagar",
+    "title": "One teacher's model, ready for many schools",
+    "body": "Ware Guruji and the community showed that a village ZP school can become a world-class, student-centric school. Jalindarnagar was announced as India's first skill school by Dr. Vijay Bhatkar.",
+    "cta": "Read the full story",
+    "float": "India's first skill school — announced by Dr. Vijay Bhatkar"
+  },
+  "vision": {
+    "title": "Vision · Mission · Beneficiaries",
+    "vision": "Vision",
+    "mission": "Mission",
+    "beneficiaries": "Beneficiaries",
+    "visionBody": "A school that is a place of living, learning, achieving, growing and earning — not only from 10 to 5.",
+    "missionBody": "Learning by doing, humanity, and infrastructure that makes students want to stay.",
+    "beneficiariesBody": "Students, teachers, parents, communities and ZP schools."
+  },
+  "process": {
+    "title": "The process: 5 pillars + 10 levels",
+    "cta": "See levels",
+    "sample": "Sample content"
+  },
+  "milestones": {
+    "title": "Milestones"
+  },
+  "innovations": {
+    "title": "Innovations"
+  },
+  "map": {
+    "title": "Maharashtra map",
+    "cta": "View schools"
+  },
+  "gallery": {
+    "title": "Galleries"
+  },
+  "videos": {
+    "title": "Videos",
+    "watch": "Watch short video"
+  },
+  "partners": {
+    "title": "Partners & CSR"
+  },
+  "news": {
+    "title": "News, campaigns & events",
+    "seeAll": "See all",
+    "readMore": "Read more"
+  },
+  "voices": {
+    "title": "Impact voices",
+    "sample": "Sample quote"
+  },
+  "joinCta": {
+    "title": "Join the Mission today",
+    "body": "Fill the form, verify with OTP, and unlock Level 1.",
+    "cta": "Join now"
+  },
+  "footer": {
+    "rights": "© wareguruji.com · Raytechi Shala",
+    "privacy": "Privacy",
+    "contact": "+91 8668515224 · dattajiware@gmail.com"
+  },
+  "common": {
+    "loading": "Loading…",
+    "error": "Something went wrong",
+    "empty": "Nothing here yet",
+    "sample": "Sample content",
+    "listen": "Listen",
+    "submit": "Submit",
+    "back": "Back",
+    "next": "Next",
+    "save": "Save"
+  },
+  "auth": {
+    "loginTitle": "Mobile OTP login",
+    "mobile": "Mobile number",
+    "sendOtp": "Send OTP",
+    "otp": "OTP",
+    "verify": "Verify"
+  },
+  "join": {
+    "title": "Join the Mission",
+    "schoolName": "School name",
+    "udise": "UDISE code",
+    "district": "District",
+    "taluka": "Taluka",
+    "village": "Village",
+    "principal": "Principal",
+    "teacher": "Teacher",
+    "email": "Email",
+    "students": "Number of students",
+    "teachers": "Number of teachers",
+    "photos": "2–4 photos",
+    "consent": "I confirm parent/school consent for photos",
+    "success": "School registered successfully"
+  },
+  "school": {
+    "dashboard": "My school",
+    "journey": "10-level journey",
+    "assessment": "Self-assessment",
+    "resources": "Resources",
+    "erpLms": "ERP · LMS",
+    "csr": "CSR needs",
+    "submitLevel": "Submit level for review",
+    "tasksDone": "{done} of {total} tasks done"
+  },
+  "admin": {
+    "dashboard": "Admin",
+    "reviews": "Review queue",
+    "approve": "Approve",
+    "sendBack": "Send back"
+  },
+  "company": {
+    "findSchools": "Find schools",
+    "projects": "My CSR projects",
+    "interest": "Show interest"
+  }
+}

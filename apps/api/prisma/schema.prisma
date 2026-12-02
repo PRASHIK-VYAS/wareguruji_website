@@ -1,0 +1,1029 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  SUPER_ADMIN
+  DISTRICT_COORDINATOR
+  CONTENT_EDITOR
+  SCHOOL_PRINCIPAL
+  SCHOOL_TEACHER
+  COMPANY_USER
+  STUDENT
+  VISITOR
+}
+
+enum SchoolStatus {
+  PENDING
+  ACTIVE
+  SUSPENDED
+}
+
+enum LevelProgressStatus {
+  LOCKED
+  IN_PROGRESS
+  SUBMITTED
+  APPROVED
+  SENT_BACK
+}
+
+enum TaskType {
+  ACTION
+  VIDEO
+  DOCUMENT
+  QUESTIONS
+  UPLOAD
+}
+
+enum AssessmentRound {
+  AT_JOINING
+  AFTER_LEVEL_5
+  AFTER_LEVEL_10
+}
+
+enum ReviewDecision {
+  APPROVED
+  SENT_BACK
+}
+
+enum MediaType {
+  IMAGE
+  VIDEO
+  DOCUMENT
+}
+
+enum MediaModerationStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum ResourceAudience {
+  PUBLIC
+  MISSION_SCHOOLS
+}
+
+enum NotificationChannel {
+  SMS
+  WHATSAPP
+  EMAIL
+}
+
+enum NotificationStatus {
+  DRAFT
+  QUEUED
+  SENT
+  FAILED
+}
+
+enum CsrProjectStage {
+  PROPOSAL
+  APPROVED
+  FUNDS_RELEASED
+  WORK_STARTED
+  MIDWAY_PHOTOS
+  COMPLETED
+  REPORT_SENT
+}
+
+enum NeedStatus {
+  OPEN
+  MATCHED
+  CLOSED
+}
+
+model User {
+  id             String        @id @default(uuid())
+  mobile         String        @unique
+  email          String?
+  name           String?
+  passwordHash   String?
+  preferredLang  String        @default("mr")
+  isActive       Boolean       @default(true)
+  email2faEnabled Boolean      @default(false)
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+  deletedAt      DateTime?
+  roles          UserRole[]
+  refreshTokens  RefreshToken[]
+  sessions       Session[]
+  otpRequests    OtpRequest[]
+  reviews        Review[]
+  auditLogs      AuditLog[]    @relation("AuditActor")
+  enrolments     Enrolment[]
+  notifications  Notification[] @relation("NotificationActor")
+  companyUsers   CompanyUser[]
+  schoolTeachers SchoolTeacher[]
+  contactMessages ContactMessage[]
+}
+
+model UserRole {
+  id         String    @id @default(uuid())
+  userId     String
+  role       Role
+  schoolId   String?
+  districtId String?
+  companyId  String?
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+  user       User      @relation(fields: [userId], references: [id])
+  school     School?   @relation(fields: [schoolId], references: [id])
+  district   District? @relation(fields: [districtId], references: [id])
+  company    Company?  @relation(fields: [companyId], references: [id])
+
+  @@index([userId])
+  @@index([schoolId])
+  @@index([districtId])
+  @@index([companyId])
+  @@index([role])
+}
+
+model RefreshToken {
+  id        String    @id @default(uuid())
+  userId    String
+  tokenHash String
+  expiresAt DateTime
+  revokedAt DateTime?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  user      User      @relation(fields: [userId], references: [id])
+
+  @@index([userId])
+  @@index([tokenHash])
+}
+
+model Session {
+  id        String   @id @default(uuid())
+  userId    String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  expiresAt DateTime
+  userAgent String?
+  ip        String?
+  user      User     @relation(fields: [userId], references: [id])
+
+  @@index([userId])
+}
+
+model OtpRequest {
+  id          String    @id @default(uuid())
+  userId      String?
+  mobile      String
+  codeHash    String
+  purpose     String
+  attempts    Int       @default(0)
+  expiresAt   DateTime
+  consumedAt  DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  user        User?     @relation(fields: [userId], references: [id])
+
+  @@index([mobile])
+  @@index([expiresAt])
+}
+
+model District {
+  id        String     @id @default(uuid())
+  code      String     @unique
+  name      Json
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+  talukas   Taluka[]
+  schools   School[]
+  userRoles UserRole[]
+  media     MediaAsset[]
+  whatsappGroups WhatsAppGroup[]
+
+  @@index([code])
+}
+
+model Taluka {
+  id         String   @id @default(uuid())
+  districtId String
+  code       String
+  name       Json
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  district   District @relation(fields: [districtId], references: [id])
+  schools    School[]
+  villages   Village[]
+
+  @@unique([districtId, code])
+  @@index([districtId])
+}
+
+model Village {
+  id        String   @id @default(uuid())
+  talukaId  String
+  name      Json
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  taluka    Taluka   @relation(fields: [talukaId], references: [id])
+
+  @@index([talukaId])
+}
+
+model School {
+  id                   String           @id @default(uuid())
+  name                 String
+  udiseCode            String           @unique
+  slug                 String           @unique
+  districtId           String
+  talukaId             String
+  villageName          String
+  studentCount         Int              @default(0)
+  teacherCount         Int              @default(0)
+  currentLevel         Int              @default(0)
+  status               SchoolStatus     @default(PENDING)
+  publicProfileVisible Boolean          @default(false)
+  lat                  Float?
+  lng                  Float?
+  joinedAt             DateTime?
+  isDemo               Boolean          @default(false)
+  createdAt            DateTime         @default(now())
+  updatedAt            DateTime         @updatedAt
+  deletedAt            DateTime?
+  district             District         @relation(fields: [districtId], references: [id])
+  taluka               Taluka           @relation(fields: [talukaId], references: [id])
+  teachers             SchoolTeacher[]
+  photos               SchoolPhoto[]
+  userRoles            UserRole[]
+  levelProgress        SchoolLevelProgress[]
+  taskCompletions      TaskCompletion[]
+  submissions          Submission[]
+  badges               SchoolBadge[]
+  certificates         Certificate[]
+  assessmentAnswers    AssessmentAnswer[]
+  assessmentScores     AssessmentScore[]
+  media                MediaAsset[]
+  needs                SchoolNeed[]
+  csrProjects          CsrProject[]
+  csrInterests         CsrInterest[]
+
+  @@index([districtId])
+  @@index([talukaId])
+  @@index([status])
+  @@index([currentLevel])
+  @@index([joinedAt])
+}
+
+model SchoolTeacher {
+  id         String   @id @default(uuid())
+  schoolId   String
+  userId     String?
+  name       String
+  roleLabel  String?
+  isStar     Boolean  @default(false)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  school     School   @relation(fields: [schoolId], references: [id])
+  user       User?    @relation(fields: [userId], references: [id])
+
+  @@index([schoolId])
+  @@index([userId])
+}
+
+model SchoolPhoto {
+  id                 String   @id @default(uuid())
+  schoolId           String
+  url                String
+  storageKey         String?
+  caption            String?
+  consentConfirmed   Boolean  @default(false)
+  consentConfirmedBy String?
+  consentAt          DateTime?
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+  school             School   @relation(fields: [schoolId], references: [id])
+
+  @@index([schoolId])
+}
+
+model Pillar {
+  id          String               @id @default(uuid())
+  key         String               @unique
+  sortOrder   Int
+  name        Json
+  description Json
+  createdAt   DateTime             @default(now())
+  updatedAt   DateTime             @updatedAt
+  tasks       Task[]
+  questions   AssessmentQuestion[]
+  resources   Resource[]
+}
+
+model Level {
+  id          String                @id @default(uuid())
+  number      Int                   @unique
+  name        Json
+  description Json
+  createdAt   DateTime              @default(now())
+  updatedAt   DateTime              @updatedAt
+  tasks       Task[]
+  progress    SchoolLevelProgress[]
+  badges      Badge[]
+  resources   Resource[]
+}
+
+model Task {
+  id          String           @id @default(uuid())
+  levelId     String
+  pillarId    String
+  weekNo      Int
+  sortOrder   Int
+  type        TaskType
+  title       Json
+  body        Json
+  isSample    Boolean          @default(true)
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+  level       Level            @relation(fields: [levelId], references: [id])
+  pillar      Pillar           @relation(fields: [pillarId], references: [id])
+  questions   Question[]
+  completions TaskCompletion[]
+
+  @@index([levelId])
+  @@index([pillarId])
+  @@index([weekNo])
+}
+
+model Question {
+  id        String   @id @default(uuid())
+  taskId    String
+  prompt    Json
+  sortOrder Int
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  task      Task     @relation(fields: [taskId], references: [id])
+
+  @@index([taskId])
+}
+
+model SchoolLevelProgress {
+  id          String              @id @default(uuid())
+  schoolId    String
+  levelId     String
+  status      LevelProgressStatus @default(LOCKED)
+  submittedAt DateTime?
+  approvedAt  DateTime?
+  createdAt   DateTime            @default(now())
+  updatedAt   DateTime            @updatedAt
+  school      School              @relation(fields: [schoolId], references: [id])
+  level       Level               @relation(fields: [levelId], references: [id])
+  submissions Submission[]
+  reviews     Review[]
+
+  @@unique([schoolId, levelId])
+  @@index([schoolId])
+  @@index([status])
+}
+
+model TaskCompletion {
+  id          String    @id @default(uuid())
+  schoolId    String
+  taskId      String
+  completedAt DateTime  @default(now())
+  payload     Json?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  school      School    @relation(fields: [schoolId], references: [id])
+  task        Task      @relation(fields: [taskId], references: [id])
+
+  @@unique([schoolId, taskId])
+  @@index([schoolId])
+  @@index([taskId])
+}
+
+model Submission {
+  id         String              @id @default(uuid())
+  schoolId   String
+  progressId String
+  answers    Json
+  uploadKeys Json?
+  createdAt  DateTime            @default(now())
+  updatedAt  DateTime            @updatedAt
+  school     School              @relation(fields: [schoolId], references: [id])
+  progress   SchoolLevelProgress @relation(fields: [progressId], references: [id])
+  reviews    Review[]
+
+  @@index([schoolId])
+  @@index([progressId])
+}
+
+model Review {
+  id           String              @id @default(uuid())
+  submissionId String
+  progressId   String
+  reviewerId   String
+  decision     ReviewDecision
+  comment      String?
+  createdAt    DateTime            @default(now())
+  updatedAt    DateTime            @updatedAt
+  submission   Submission          @relation(fields: [submissionId], references: [id])
+  progress     SchoolLevelProgress @relation(fields: [progressId], references: [id])
+  reviewer     User                @relation(fields: [reviewerId], references: [id])
+
+  @@index([progressId])
+  @@index([reviewerId])
+}
+
+model Badge {
+  id          String        @id @default(uuid())
+  key         String        @unique
+  levelId     String?
+  name        Json
+  description Json
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  level       Level?        @relation(fields: [levelId], references: [id])
+  awards      SchoolBadge[]
+}
+
+model SchoolBadge {
+  id        String   @id @default(uuid())
+  schoolId  String
+  badgeId   String
+  awardedAt DateTime @default(now())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  school    School   @relation(fields: [schoolId], references: [id])
+  badge     Badge    @relation(fields: [badgeId], references: [id])
+
+  @@unique([schoolId, badgeId])
+  @@index([schoolId])
+}
+
+model Certificate {
+  id          String   @id @default(uuid())
+  schoolId    String
+  type        String
+  title       Json
+  issuedAt    DateTime @default(now())
+  pdfUrl      String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  school      School   @relation(fields: [schoolId], references: [id])
+
+  @@index([schoolId])
+}
+
+model AssessmentQuestion {
+  id        String             @id @default(uuid())
+  pillarId  String
+  prompt    Json
+  sortOrder Int
+  createdAt DateTime           @default(now())
+  updatedAt DateTime           @updatedAt
+  pillar    Pillar             @relation(fields: [pillarId], references: [id])
+  answers   AssessmentAnswer[]
+
+  @@index([pillarId])
+}
+
+model AssessmentAnswer {
+  id         String          @id @default(uuid())
+  schoolId   String
+  questionId String
+  round      AssessmentRound
+  score      Int
+  photoKey   String?
+  createdAt  DateTime        @default(now())
+  updatedAt  DateTime        @updatedAt
+  school     School          @relation(fields: [schoolId], references: [id])
+  question   AssessmentQuestion @relation(fields: [questionId], references: [id])
+
+  @@unique([schoolId, questionId, round])
+  @@index([schoolId])
+  @@index([round])
+}
+
+model AssessmentScore {
+  id        String          @id @default(uuid())
+  schoolId  String
+  pillarKey String
+  round     AssessmentRound
+  average   Float
+  createdAt DateTime        @default(now())
+  updatedAt DateTime        @updatedAt
+  school    School          @relation(fields: [schoolId], references: [id])
+
+  @@unique([schoolId, pillarKey, round])
+  @@index([schoolId])
+}
+
+model Page {
+  id        String    @id @default(uuid())
+  key       String    @unique
+  title     Json
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  sections  Section[]
+}
+
+model Section {
+  id        String   @id @default(uuid())
+  pageId    String
+  key       String
+  sortOrder Int
+  blocks    Json
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  page      Page     @relation(fields: [pageId], references: [id])
+
+  @@unique([pageId, key])
+  @@index([pageId])
+}
+
+model NewsPost {
+  id          String    @id @default(uuid())
+  slug        String    @unique
+  title       Json
+  excerpt     Json
+  body        Json
+  coverUrl    String?
+  publishedAt DateTime?
+  isDemo      Boolean   @default(false)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  deletedAt   DateTime?
+
+  @@index([publishedAt])
+}
+
+model Campaign {
+  id          String   @id @default(uuid())
+  slug        String   @unique
+  title       Json
+  goal        Json
+  progress    Int      @default(0)
+  target      Int      @default(100)
+  districtId  String?
+  coverUrl    String?
+  isSample    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  schoolIds   String[]
+
+  @@index([districtId])
+}
+
+model Event {
+  id           String              @id @default(uuid())
+  slug         String              @unique
+  title        Json
+  description  Json
+  startsAt     DateTime
+  endsAt       DateTime?
+  location     Json?
+  seats        Int?
+  createdAt    DateTime            @default(now())
+  updatedAt    DateTime            @updatedAt
+  registrations EventRegistration[]
+
+  @@index([startsAt])
+}
+
+model EventRegistration {
+  id        String   @id @default(uuid())
+  eventId   String
+  name      String
+  mobile    String
+  email     String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  event     Event    @relation(fields: [eventId], references: [id])
+
+  @@index([eventId])
+}
+
+model MediaAsset {
+  id               String                @id @default(uuid())
+  type             MediaType
+  url              String
+  storageKey       String?
+  thumbnailUrl     String?
+  title            Json?
+  theme            String?
+  schoolId         String?
+  districtId       String?
+  consentConfirmed Boolean               @default(false)
+  moderationStatus MediaModerationStatus @default(PENDING)
+  createdAt        DateTime              @default(now())
+  updatedAt        DateTime              @updatedAt
+  school           School?               @relation(fields: [schoolId], references: [id])
+  district         District?             @relation(fields: [districtId], references: [id])
+  galleries        GalleryItem[]
+
+  @@index([schoolId])
+  @@index([districtId])
+  @@index([moderationStatus])
+  @@index([theme])
+}
+
+model Gallery {
+  id        String        @id @default(uuid())
+  key       String        @unique
+  title     Json
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+  items     GalleryItem[]
+}
+
+model GalleryItem {
+  id           String     @id @default(uuid())
+  galleryId    String
+  mediaAssetId String
+  sortOrder    Int        @default(0)
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+  gallery      Gallery    @relation(fields: [galleryId], references: [id])
+  mediaAsset   MediaAsset @relation(fields: [mediaAssetId], references: [id])
+
+  @@index([galleryId])
+}
+
+model VideoLink {
+  id           String   @id @default(uuid())
+  youtubeId    String
+  title        Json
+  playlist     String?
+  teacherOnly  Boolean  @default(false)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([playlist])
+}
+
+model Resource {
+  id        String           @id @default(uuid())
+  title     Json
+  type      String
+  url       String
+  pillarId  String?
+  levelId   String?
+  grade     String?
+  language  String           @default("mr")
+  audience  ResourceAudience @default(PUBLIC)
+  createdAt DateTime         @default(now())
+  updatedAt DateTime         @updatedAt
+  pillar    Pillar?          @relation(fields: [pillarId], references: [id])
+  level     Level?           @relation(fields: [levelId], references: [id])
+
+  @@index([audience])
+  @@index([pillarId])
+  @@index([levelId])
+}
+
+model Activity {
+  id        String   @id @default(uuid())
+  title     Json
+  steps     Json
+  materials Json?
+  photos    Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Course {
+  id          String         @id @default(uuid())
+  slug        String         @unique
+  trackKey    String         @unique
+  title       Json
+  description Json
+  isSample    Boolean        @default(true)
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+  modules     CourseModule[]
+  enrolments  Enrolment[]
+  sessions    TrainingSession[]
+}
+
+model CourseModule {
+  id        String   @id @default(uuid())
+  courseId  String
+  title     Json
+  sortOrder Int
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  course    Course   @relation(fields: [courseId], references: [id])
+  lessons   Lesson[]
+  quizzes   Quiz[]
+
+  @@index([courseId])
+}
+
+model Lesson {
+  id        String       @id @default(uuid())
+  moduleId  String
+  title     Json
+  videoUrl  String?
+  body      Json?
+  sortOrder Int
+  createdAt DateTime     @default(now())
+  updatedAt DateTime     @updatedAt
+  module    CourseModule @relation(fields: [moduleId], references: [id])
+
+  @@index([moduleId])
+}
+
+model Quiz {
+  id        String         @id @default(uuid())
+  moduleId  String
+  title     Json
+  createdAt DateTime       @default(now())
+  updatedAt DateTime       @updatedAt
+  module    CourseModule   @relation(fields: [moduleId], references: [id])
+  questions QuizQuestion[]
+  attempts  QuizAttempt[]
+
+  @@index([moduleId])
+}
+
+model QuizQuestion {
+  id        String   @id @default(uuid())
+  quizId    String
+  prompt    Json
+  options   Json
+  answerKey String
+  sortOrder Int
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  quiz      Quiz     @relation(fields: [quizId], references: [id])
+
+  @@index([quizId])
+}
+
+model Enrolment {
+  id        String   @id @default(uuid())
+  courseId  String
+  userId    String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  course    Course   @relation(fields: [courseId], references: [id])
+  user      User     @relation(fields: [userId], references: [id])
+
+  @@unique([courseId, userId])
+  @@index([userId])
+}
+
+model QuizAttempt {
+  id        String   @id @default(uuid())
+  quizId    String
+  userId    String
+  score     Int
+  answers   Json
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  quiz      Quiz     @relation(fields: [quizId], references: [id])
+
+  @@index([quizId])
+  @@index([userId])
+}
+
+model CourseCertificate {
+  id        String   @id @default(uuid())
+  courseId  String
+  userId    String
+  issuedAt  DateTime @default(now())
+  pdfUrl    String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([courseId, userId])
+}
+
+model TrainingSession {
+  id           String                @id @default(uuid())
+  courseId     String
+  title        Json
+  startsAt     DateTime
+  location     Json
+  seats        Int
+  seatsTaken   Int                   @default(0)
+  createdAt    DateTime              @default(now())
+  updatedAt    DateTime              @updatedAt
+  course       Course                @relation(fields: [courseId], references: [id])
+  registrations SessionRegistration[]
+
+  @@index([courseId])
+  @@index([startsAt])
+}
+
+model SessionRegistration {
+  id        String          @id @default(uuid())
+  sessionId String
+  name      String
+  mobile    String
+  createdAt DateTime        @default(now())
+  updatedAt DateTime        @updatedAt
+  session   TrainingSession @relation(fields: [sessionId], references: [id])
+
+  @@index([sessionId])
+}
+
+model Company {
+  id          String         @id @default(uuid())
+  slug        String         @unique
+  name        String
+  logoUrl     String?
+  description Json?
+  isDemo      Boolean        @default(false)
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+  deletedAt   DateTime?
+  users       CompanyUser[]
+  userRoles   UserRole[]
+  interests   CsrInterest[]
+  projects    CsrProject[]
+}
+
+model CompanyUser {
+  id        String   @id @default(uuid())
+  companyId String
+  userId    String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  company   Company  @relation(fields: [companyId], references: [id])
+  user      User     @relation(fields: [userId], references: [id])
+
+  @@unique([companyId, userId])
+  @@index([userId])
+}
+
+model SchoolNeed {
+  id          String     @id @default(uuid())
+  schoolId    String
+  category    String
+  description Json
+  estimateInr Int?
+  photos      Json?
+  status      NeedStatus @default(OPEN)
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+  school      School     @relation(fields: [schoolId], references: [id])
+  interests   CsrInterest[]
+
+  @@index([schoolId])
+  @@index([status])
+  @@index([category])
+}
+
+model CsrInterest {
+  id        String     @id @default(uuid())
+  companyId String
+  schoolId  String
+  needId    String?
+  message   String?
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+  company   Company    @relation(fields: [companyId], references: [id])
+  school    School     @relation(fields: [schoolId], references: [id])
+  need      SchoolNeed? @relation(fields: [needId], references: [id])
+
+  @@index([companyId])
+  @@index([schoolId])
+}
+
+model CsrProject {
+  id           String             @id @default(uuid())
+  schoolId     String
+  companyId    String
+  title        String
+  budgetInr    Int?
+  mouDocUrl    String?
+  currentStage CsrProjectStage    @default(PROPOSAL)
+  isDemo       Boolean            @default(false)
+  createdAt    DateTime           @default(now())
+  updatedAt    DateTime           @updatedAt
+  school       School             @relation(fields: [schoolId], references: [id])
+  company      Company            @relation(fields: [companyId], references: [id])
+  stages       ProjectStageEvent[]
+  reminders    Reminder[]
+
+  @@index([schoolId])
+  @@index([companyId])
+  @@index([currentStage])
+}
+
+model ProjectStageEvent {
+  id          String          @id @default(uuid())
+  projectId   String
+  stage       CsrProjectStage
+  dueDate     DateTime?
+  completedAt DateTime?
+  notes       String?
+  photos      Json?
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+  project     CsrProject      @relation(fields: [projectId], references: [id])
+
+  @@index([projectId])
+  @@index([stage])
+}
+
+model Reminder {
+  id          String    @id @default(uuid())
+  projectId   String
+  message     String
+  dueAt       DateTime
+  sentAt      DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  project     CsrProject @relation(fields: [projectId], references: [id])
+
+  @@index([projectId])
+  @@index([dueAt])
+}
+
+model Notification {
+  id         String              @id @default(uuid())
+  template   String
+  channel    NotificationChannel
+  audience   Json
+  body       Json
+  status     NotificationStatus  @default(DRAFT)
+  actorId    String?
+  createdAt  DateTime            @default(now())
+  updatedAt  DateTime            @updatedAt
+  actor      User?               @relation("NotificationActor", fields: [actorId], references: [id])
+
+  @@index([status])
+  @@index([channel])
+}
+
+model WhatsAppGroup {
+  id         String   @id @default(uuid())
+  districtId String?
+  regionKey  String?
+  inviteUrl  String
+  title      String
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  district   District? @relation(fields: [districtId], references: [id])
+
+  @@index([districtId])
+}
+
+model AuditLog {
+  id         String   @id @default(uuid())
+  actorId    String?
+  action     String
+  entityType String
+  entityId   String?
+  before     Json?
+  after      Json?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  actor      User?    @relation("AuditActor", fields: [actorId], references: [id])
+
+  @@index([actorId])
+  @@index([entityType, entityId])
+  @@index([createdAt])
+}
+
+model ContactMessage {
+  id        String   @id @default(uuid())
+  name      String
+  mobile    String
+  email     String?
+  message   String
+  userId    String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  user      User?    @relation(fields: [userId], references: [id])
+}
+
+model Milestone {
+  id        String   @id @default(uuid())
+  yearLabel String
+  title     Json
+  body      Json
+  sortOrder Int      @default(0)
+  imageUrl  String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Innovation {
+  id        String   @id @default(uuid())
+  slug      String   @unique
+  title     Json
+  body      Json
+  coverUrl  String?
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model StatsCache {
+  id        String   @id @default(uuid())
+  key       String   @unique
+  value     Json
+  updatedAt DateTime @updatedAt
+  createdAt DateTime @default(now())
+}
