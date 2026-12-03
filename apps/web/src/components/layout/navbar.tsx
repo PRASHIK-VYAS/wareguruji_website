@@ -49,12 +49,11 @@ export function Navbar() {
           scrolled ? 'border-ink-900/80 bg-ink-900' : 'border-ink-900/60 bg-ink-900/95',
         )}
       >
-        <Link href="/" className="relative flex h-9 w-[7.5rem] shrink-0 items-center md:h-10 md:w-36" aria-label="wareguruji">
+        <Link href="/" className="flex h-16 w-44 shrink-0 items-center py-1 md:h-[4.5rem] md:w-52" aria-label="wareguruji">
           <Image
             src="/images/brand/logo.svg"
             alt="Ware Guruji"
-            fill
-            className="object-contain object-left"
+            className="h-full w-auto max-w-full object-contain object-left"
             priority
           />
         </Link>

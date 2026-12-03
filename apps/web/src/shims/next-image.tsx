@@ -16,7 +16,15 @@ export default function Image({ src, alt = '', fill, className, style, ...rest }
       className={className}
       style={
         fill
-          ? { position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', ...style }
+          ? {
+              position: 'absolute',
+              inset: 0,
+              width: '100%',
+              height: '100%',
+              objectFit: 'contain',
+              objectPosition: 'left center',
+              ...style,
+            }
           : style
       }
       {...rest}

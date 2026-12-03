@@ -6,7 +6,7 @@
     "dev": "tsx watch src/http/server.ts",
     "build": "tsc -p tsconfig.json --noEmit",
     "start": "tsx src/http/server.ts",
-    "start:prod": "node dist/main.js",
+    "start:prod": "tsx src/http/server.ts",
     "lint": "eslint \"src/**/*.ts\" --max-warnings=0 || true",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run --passWithNoTests",
