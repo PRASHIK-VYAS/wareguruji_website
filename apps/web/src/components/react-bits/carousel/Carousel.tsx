@@ -213,6 +213,28 @@ export default function Carousel({
   onChange,
   className = '',
   style
+}: {
+  items?: any[];
+  baseWidth?: number | string;
+  aspectRatio?: number;
+  peek?: number;
+  gap?: number;
+  radius?: number;
+  frame?: boolean;
+  effect?: string;
+  indicator?: string;
+  arrows?: boolean;
+  autoplay?: boolean;
+  autoplayDelay?: number;
+  pauseOnHover?: boolean;
+  loop?: boolean;
+  draggable?: boolean;
+  round?: boolean;
+  initialIndex?: number;
+  theme?: string;
+  onChange?: (index: number) => void;
+  className?: string;
+  style?: React.CSSProperties;
 }) {
   const count = items.length;
   const mode = EFFECTS.includes(effect) ? effect : 'tilt';

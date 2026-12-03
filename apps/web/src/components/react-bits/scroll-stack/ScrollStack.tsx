@@ -319,7 +319,7 @@ export default function ScrollStack({
     observer.observe(root);
     observer.observe(inner);
     target.addEventListener('scroll', onScroll, { passive: true });
-    target.addEventListener('wheel', onWheel, { passive: false });
+    target.addEventListener('wheel', onWheel as EventListener, { passive: false });
     target.addEventListener('pointerdown', onPress, { passive: true });
     window.addEventListener('pointerup', onRelease, { passive: true });
     window.addEventListener('pointercancel', onRelease, { passive: true });
@@ -333,7 +333,7 @@ export default function ScrollStack({
       window.clearTimeout(rest);
       observer.disconnect();
       target.removeEventListener('scroll', onScroll);
-      target.removeEventListener('wheel', onWheel);
+      target.removeEventListener('wheel', onWheel as EventListener);
       target.removeEventListener('pointerdown', onPress);
       window.removeEventListener('pointerup', onRelease);
       window.removeEventListener('pointercancel', onRelease);

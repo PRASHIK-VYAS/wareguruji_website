@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import { useLocale } from 'next-intl';
-import { pickLocalized } from '@wareguruji/shared';
+import { pickLocalized, type LocalizedText } from '@wareguruji/shared';
 import { getApiClient } from '@/lib/api-client';
 import Carousel from '@/components/react-bits/carousel/Carousel';
 import { HeroTicker } from '@/components/sections/hero-ticker';
@@ -13,8 +13,8 @@ type Slide =
 
 type TickerBlock = {
   enabled?: boolean;
-  message?: Record<string, string> | string;
-  ctaLabel?: Record<string, string> | string;
+  message?: LocalizedText | string;
+  ctaLabel?: LocalizedText | string;
   ctaHref?: string;
 };
 
