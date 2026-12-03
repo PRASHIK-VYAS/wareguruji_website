@@ -1,3 +1,6 @@
+'use client';
+
+import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import { apiGet } from '@/lib/api-client';
 import { SectionHeading } from '@/components/ui/section-heading';
@@ -13,7 +16,7 @@ type Props = {
   fallbackImage?: string;
 };
 
-export async function CmsStoryPage({
+export function CmsStoryPage({
   locale,
   pageKey,
   sectionKey = 'main',
@@ -22,28 +25,28 @@ export async function CmsStoryPage({
   fallbackBody,
   fallbackImage = '/images/schools/school-1.jpg',
 }: Props) {
-  let title = fallbackTitle;
-  let eyebrow = fallbackEyebrow || '';
-  let subtitle = '';
-  let body = fallbackBody;
-  let imageUrl = fallbackImage;
-  const lang = locale as 'mr' | 'en' | 'hi';
+  const [title, setTitle] = useState(fallbackTitle);
+  const [eyebrow, setEyebrow] = useState(fallbackEyebrow || '');
+  const [subtitle, setSubtitle] = useState('');
+  const [body, setBody] = useState(fallbackBody);
+  const [imageUrl, setImageUrl] = useState(fallbackImage);
 
-  try {
-    const page = await apiGet<any>(`/content/${pageKey}`, locale);
-    const pageTitle = page?.title ? pickLocalized(page.title, lang) : '';
-    if (pageTitle) title = pageTitle;
-    const section =
-      page?.sections?.find((s: any) => s.key === sectionKey) || page?.sections?.[0];
-    const b = section?.blocks || {};
-    if (b.title) title = pickLocalized(b.title, lang);
-    if (b.eyebrow) eyebrow = pickLocalized(b.eyebrow, lang);
-    if (b.subtitle) subtitle = pickLocalized(b.subtitle, lang);
-    if (b.body) body = pickLocalized(b.body, lang);
-    if (b.imageUrl) imageUrl = b.imageUrl;
-  } catch {
-    /* fallbacks */
-  }
+  useEffect(() => {
+    const lang = locale as 'mr' | 'en' | 'hi';
+    apiGet<any>(`/content/${pageKey}`, locale)
+      .then((page) => {
+        const pageTitle = page?.title ? pickLocalized(page.title, lang) : '';
+        if (pageTitle) setTitle(pageTitle);
+        const section = page?.sections?.find((s: any) => s.key === sectionKey) || page?.sections?.[0];
+        const b = section?.blocks || {};
+        if (b.title) setTitle(pickLocalized(b.title, lang));
+        if (b.eyebrow) setEyebrow(pickLocalized(b.eyebrow, lang));
+        if (b.subtitle) setSubtitle(pickLocalized(b.subtitle, lang));
+        if (b.body) setBody(pickLocalized(b.body, lang));
+        if (b.imageUrl) setImageUrl(b.imageUrl);
+      })
+      .catch(() => null);
+  }, [locale, pageKey, sectionKey]);
 
   return (
     <div className="mx-auto grid max-w-7xl gap-10 px-6 pb-20 pt-32 md:grid-cols-2 md:px-10">
@@ -53,7 +56,7 @@ export async function CmsStoryPage({
         <p className="mt-6 whitespace-pre-line text-ink-600 leading-relaxed">{body}</p>
       </div>
       <div className="relative aspect-[4/5] overflow-hidden rounded-xl md:aspect-[3/4]">
-        <Image src={imageUrl} alt={title} fill className="object-cover" priority />
+        <Image src={imageUrl} alt={title} fill className="object-cover" />
       </div>
     </div>
   );

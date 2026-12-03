@@ -70,8 +70,8 @@ export function Footer() {
       <div className="mx-auto flex max-w-7xl flex-col gap-12">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-start lg:justify-between">
           <div className="max-w-md space-y-5">
-            <Link href="/" className="relative block h-14 w-48" aria-label="wareguruji">
-              <Image src="/images/brand/logo.svg" alt="Ware Guruji" fill className="object-contain object-left" />
+            <Link href="/" className="flex h-20 w-56 items-center" aria-label="wareguruji">
+              <Image src="/images/brand/logo.svg" alt="Ware Guruji" className="h-full w-auto max-w-full object-contain object-left" />
             </Link>
             <p className="text-sm leading-relaxed text-white/70 md:text-base">
               Mission Raytechi Shala — village ZP schools as places of living, learning, achieving, growing and
