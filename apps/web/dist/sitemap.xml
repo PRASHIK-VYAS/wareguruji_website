@@ -1,0 +1,297 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<url>
+<loc>http://localhost:3000/mr</loc>
+<xhtml:link rel="alternate" hreflang="mr" href="http://localhost:3000/mr" />
+<xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en" />
+<xhtml:link rel="alternate" hreflang="hi" href="http://localhost:3000/hi" />
+<lastmod>2026-12-03T08:12:24.572Z</lastmod>
+</url>
+<url>
+<loc>http://localhost:3000/mr/about</loc>
+<xhtml:link rel="alternate" hreflang="mr" href="http://localhost:3000/mr/about" />
+<xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/about" />
+<xhtml:link rel="alternate" hreflang="hi" href="http://localhost:3000/hi/about" />
+<lastmod>2026-12-03T08:12:24.572Z</lastmod>
+</url>
+<url>
+<loc>http://localhost:3000/mr/jalindarnagar</loc>
+<xhtml:link rel="alternate" hreflang="mr" href="http://localhost:3000/mr/jalindarnagar" />
+<xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/jalindarnagar" />
+<xhtml:link rel="alternate" hreflang="hi" href="http://localhost:3000/hi/jalindarnagar" />
+<lastmod>2026-12-03T08:12:24.572Z</lastmod>
+</url>
+<url>
+<loc>http://localhost:3000/mr/wablewadi</loc>
+<xhtml:link rel="alternate" hreflang="mr" href="http://localhost:3000/mr/wablewadi" />
+<xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/wablewadi" />
+<xhtml:link rel="alternate" hreflang="hi" href="http://localhost:3000/hi/wablewadi" />
+<lastmod>2026-12-03T08:12:24.572Z</lastmod>
+</url>
+<url>
+<loc>http://localhost:3000/mr/vision-mission</loc>
+<xhtml:link rel="alternate" hreflang="mr" href="http://localhost:3000/mr/vision-mission" />
+<xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/vision-mission" />
+<xhtml:link rel="alternate" hreflang="hi" href="http://localhost:3000/hi/vision-mission" />
+<lastmod>2026-12-03T08:12:24.572Z</lastmod>
+</url>
+<url>
+<loc>http://localhost:3000/mr/pillars</loc>
+<xhtml:link rel="alternate" hreflang="mr" href="http://localhost:3000/mr/pillars" />
+<xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/pillars" />
+<xhtml:link rel="alternate" hreflang="hi" href="http://localhost:3000/hi/pillars" />
+<lastmod>2026-12-03T08:12:24.572Z</lastmod>
+</url>
+<url>
+<loc>http://localhost:3000/mr/schools</loc>
+<xhtml:link rel="alternate" hreflang="mr" href="http://localhost:3000/mr/schools" />
+<xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/schools" />
+<xhtml:link rel="alternate" hreflang="hi" href="http://localhost:3000/hi/schools" />
+<lastmod>2026-12-03T08:12:24.572Z</lastmod>
+</url>
+<url>
+<loc>http://localhost:3000/mr/map</loc>
+<xhtml:link rel="alternate" hreflang="mr" href="http://localhost:3000/mr/map" />
+<xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/map" />
+<xhtml:link rel="alternate" hreflang="hi" href="http://localhost:3000/hi/map" />
+<lastmod>2026-12-03T08:12:24.572Z</lastmod>
+</url>
+<url>
+<loc>http://localhost:3000/mr/gallery</loc>
+<xhtml:link rel="alternate" hreflang="mr" href="http://localhost:3000/mr/gallery" />
+<xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/gallery" />
+<xhtml:link rel="alternate" hreflang="hi" href="http://localhost:3000/hi/gallery" />
+<lastmod>2026-12-03T08:12:24.572Z</lastmod>
+</url>
+<url>
+<loc>http://localhost:3000/mr/news</loc>
+<xhtml:link rel="alternate" hreflang="mr" href="http://localhost:3000/mr/news" />
+<xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/news" />
+<xhtml:link rel="alternate" hreflang="hi" href="http://localhost:3000/hi/news" />
+<lastmod>2026-12-03T08:12:24.572Z</lastmod>
+</url>
+<url>
+<loc>http://localhost:3000/mr/academy</loc>
+<xhtml:link rel="alternate" hreflang="mr" href="http://localhost:3000/mr/academy" />
+<xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/academy" />
+<xhtml:link rel="alternate" hreflang="hi" href="http://localhost:3000/hi/academy" />
+<lastmod>2026-12-03T08:12:24.572Z</lastmod>
+</url>
+<url>
+<loc>http://localhost:3000/mr/partners</loc>
+<xhtml:link rel="alternate" hreflang="mr" href="http://localhost:3000/mr/partners" />
+<xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/partners" />
+<xhtml:link rel="alternate" hreflang="hi" href="http://localhost:3000/hi/partners" />
+<lastmod>2026-12-03T08:12:24.572Z</lastmod>
+</url>
+<url>
+<loc>http://localhost:3000/mr/join</loc>
+<xhtml:link rel="alternate" hreflang="mr" href="http://localhost:3000/mr/join" />
+<xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/join" />
+<xhtml:link rel="alternate" hreflang="hi" href="http://localhost:3000/hi/join" />
+<lastmod>2026-12-03T08:12:24.572Z</lastmod>
+</url>
+<url>
+<loc>http://localhost:3000/mr/contact</loc>
+<xhtml:link rel="alternate" hreflang="mr" href="http://localhost:3000/mr/contact" />
+<xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/contact" />
+<xhtml:link rel="alternate" hreflang="hi" href="http://localhost:3000/hi/contact" />
+<lastmod>2026-12-03T08:12:24.572Z</lastmod>
+</url>
+<url>
+<loc>http://localhost:3000/en</loc>
+<xhtml:link rel="alternate" hreflang="mr" href="http://localhost:3000/mr" />
+<xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en" />
+<xhtml:link rel="alternate" hreflang="hi" href="http://localhost:3000/hi" />
+<lastmod>2026-12-03T08:12:24.572Z</lastmod>
+</url>
+<url>
+<loc>http://localhost:3000/en/about</loc>
+<xhtml:link rel="alternate" hreflang="mr" href="http://localhost:3000/mr/about" />
+<xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/about" />
+<xhtml:link rel="alternate" hreflang="hi" href="http://localhost:3000/hi/about" />
+<lastmod>2026-12-03T08:12:24.572Z</lastmod>
+</url>
+<url>
+<loc>http://localhost:3000/en/jalindarnagar</loc>
+<xhtml:link rel="alternate" hreflang="mr" href="http://localhost:3000/mr/jalindarnagar" />
+<xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/jalindarnagar" />
+<xhtml:link rel="alternate" hreflang="hi" href="http://localhost:3000/hi/jalindarnagar" />
+<lastmod>2026-12-03T08:12:24.572Z</lastmod>
+</url>
+<url>
+<loc>http://localhost:3000/en/wablewadi</loc>
+<xhtml:link rel="alternate" hreflang="mr" href="http://localhost:3000/mr/wablewadi" />
+<xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/wablewadi" />
+<xhtml:link rel="alternate" hreflang="hi" href="http://localhost:3000/hi/wablewadi" />
+<lastmod>2026-12-03T08:12:24.572Z</lastmod>
+</url>
+<url>
+<loc>http://localhost:3000/en/vision-mission</loc>
+<xhtml:link rel="alternate" hreflang="mr" href="http://localhost:3000/mr/vision-mission" />
+<xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/vision-mission" />
+<xhtml:link rel="alternate" hreflang="hi" href="http://localhost:3000/hi/vision-mission" />
+<lastmod>2026-12-03T08:12:24.572Z</lastmod>
+</url>
+<url>
+<loc>http://localhost:3000/en/pillars</loc>
+<xhtml:link rel="alternate" hreflang="mr" href="http://localhost:3000/mr/pillars" />
+<xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/pillars" />
+<xhtml:link rel="alternate" hreflang="hi" href="http://localhost:3000/hi/pillars" />
+<lastmod>2026-12-03T08:12:24.572Z</lastmod>
+</url>
+<url>
+<loc>http://localhost:3000/en/schools</loc>
+<xhtml:link rel="alternate" hreflang="mr" href="http://localhost:3000/mr/schools" />
+<xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/schools" />
+<xhtml:link rel="alternate" hreflang="hi" href="http://localhost:3000/hi/schools" />
+<lastmod>2026-12-03T08:12:24.572Z</lastmod>
+</url>
+<url>
+<loc>http://localhost:3000/en/map</loc>
+<xhtml:link rel="alternate" hreflang="mr" href="http://localhost:3000/mr/map" />
+<xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/map" />
+<xhtml:link rel="alternate" hreflang="hi" href="http://localhost:3000/hi/map" />
+<lastmod>2026-12-03T08:12:24.572Z</lastmod>
+</url>
+<url>
+<loc>http://localhost:3000/en/gallery</loc>
+<xhtml:link rel="alternate" hreflang="mr" href="http://localhost:3000/mr/gallery" />
+<xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/gallery" />
+<xhtml:link rel="alternate" hreflang="hi" href="http://localhost:3000/hi/gallery" />
+<lastmod>2026-12-03T08:12:24.572Z</lastmod>
+</url>
+<url>
+<loc>http://localhost:3000/en/news</loc>
+<xhtml:link rel="alternate" hreflang="mr" href="http://localhost:3000/mr/news" />
+<xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/news" />
+<xhtml:link rel="alternate" hreflang="hi" href="http://localhost:3000/hi/news" />
+<lastmod>2026-12-03T08:12:24.572Z</lastmod>
+</url>
+<url>
+<loc>http://localhost:3000/en/academy</loc>
+<xhtml:link rel="alternate" hreflang="mr" href="http://localhost:3000/mr/academy" />
+<xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/academy" />
+<xhtml:link rel="alternate" hreflang="hi" href="http://localhost:3000/hi/academy" />
+<lastmod>2026-12-03T08:12:24.572Z</lastmod>
+</url>
+<url>
+<loc>http://localhost:3000/en/partners</loc>
+<xhtml:link rel="alternate" hreflang="mr" href="http://localhost:3000/mr/partners" />
+<xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/partners" />
+<xhtml:link rel="alternate" hreflang="hi" href="http://localhost:3000/hi/partners" />
+<lastmod>2026-12-03T08:12:24.572Z</lastmod>
+</url>
+<url>
+<loc>http://localhost:3000/en/join</loc>
+<xhtml:link rel="alternate" hreflang="mr" href="http://localhost:3000/mr/join" />
+<xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/join" />
+<xhtml:link rel="alternate" hreflang="hi" href="http://localhost:3000/hi/join" />
+<lastmod>2026-12-03T08:12:24.572Z</lastmod>
+</url>
+<url>
+<loc>http://localhost:3000/en/contact</loc>
+<xhtml:link rel="alternate" hreflang="mr" href="http://localhost:3000/mr/contact" />
+<xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/contact" />
+<xhtml:link rel="alternate" hreflang="hi" href="http://localhost:3000/hi/contact" />
+<lastmod>2026-12-03T08:12:24.572Z</lastmod>
+</url>
+<url>
+<loc>http://localhost:3000/hi</loc>
+<xhtml:link rel="alternate" hreflang="mr" href="http://localhost:3000/mr" />
+<xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en" />
+<xhtml:link rel="alternate" hreflang="hi" href="http://localhost:3000/hi" />
+<lastmod>2026-12-03T08:12:24.572Z</lastmod>
+</url>
+<url>
+<loc>http://localhost:3000/hi/about</loc>
+<xhtml:link rel="alternate" hreflang="mr" href="http://localhost:3000/mr/about" />
+<xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/about" />
+<xhtml:link rel="alternate" hreflang="hi" href="http://localhost:3000/hi/about" />
+<lastmod>2026-12-03T08:12:24.572Z</lastmod>
+</url>
+<url>
+<loc>http://localhost:3000/hi/jalindarnagar</loc>
+<xhtml:link rel="alternate" hreflang="mr" href="http://localhost:3000/mr/jalindarnagar" />
+<xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/jalindarnagar" />
+<xhtml:link rel="alternate" hreflang="hi" href="http://localhost:3000/hi/jalindarnagar" />
+<lastmod>2026-12-03T08:12:24.572Z</lastmod>
+</url>
+<url>
+<loc>http://localhost:3000/hi/wablewadi</loc>
+<xhtml:link rel="alternate" hreflang="mr" href="http://localhost:3000/mr/wablewadi" />
+<xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/wablewadi" />
+<xhtml:link rel="alternate" hreflang="hi" href="http://localhost:3000/hi/wablewadi" />
+<lastmod>2026-12-03T08:12:24.572Z</lastmod>
+</url>
+<url>
+<loc>http://localhost:3000/hi/vision-mission</loc>
+<xhtml:link rel="alternate" hreflang="mr" href="http://localhost:3000/mr/vision-mission" />
+<xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/vision-mission" />
+<xhtml:link rel="alternate" hreflang="hi" href="http://localhost:3000/hi/vision-mission" />
+<lastmod>2026-12-03T08:12:24.572Z</lastmod>
+</url>
+<url>
+<loc>http://localhost:3000/hi/pillars</loc>
+<xhtml:link rel="alternate" hreflang="mr" href="http://localhost:3000/mr/pillars" />
+<xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/pillars" />
+<xhtml:link rel="alternate" hreflang="hi" href="http://localhost:3000/hi/pillars" />
+<lastmod>2026-12-03T08:12:24.572Z</lastmod>
+</url>
+<url>
+<loc>http://localhost:3000/hi/schools</loc>
+<xhtml:link rel="alternate" hreflang="mr" href="http://localhost:3000/mr/schools" />
+<xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/schools" />
+<xhtml:link rel="alternate" hreflang="hi" href="http://localhost:3000/hi/schools" />
+<lastmod>2026-12-03T08:12:24.572Z</lastmod>
+</url>
+<url>
+<loc>http://localhost:3000/hi/map</loc>
+<xhtml:link rel="alternate" hreflang="mr" href="http://localhost:3000/mr/map" />
+<xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/map" />
+<xhtml:link rel="alternate" hreflang="hi" href="http://localhost:3000/hi/map" />
+<lastmod>2026-12-03T08:12:24.572Z</lastmod>
+</url>
+<url>
+<loc>http://localhost:3000/hi/gallery</loc>
+<xhtml:link rel="alternate" hreflang="mr" href="http://localhost:3000/mr/gallery" />
+<xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/gallery" />
+<xhtml:link rel="alternate" hreflang="hi" href="http://localhost:3000/hi/gallery" />
+<lastmod>2026-12-03T08:12:24.572Z</lastmod>
+</url>
+<url>
+<loc>http://localhost:3000/hi/news</loc>
+<xhtml:link rel="alternate" hreflang="mr" href="http://localhost:3000/mr/news" />
+<xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/news" />
+<xhtml:link rel="alternate" hreflang="hi" href="http://localhost:3000/hi/news" />
+<lastmod>2026-12-03T08:12:24.572Z</lastmod>
+</url>
+<url>
+<loc>http://localhost:3000/hi/academy</loc>
+<xhtml:link rel="alternate" hreflang="mr" href="http://localhost:3000/mr/academy" />
+<xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/academy" />
+<xhtml:link rel="alternate" hreflang="hi" href="http://localhost:3000/hi/academy" />
+<lastmod>2026-12-03T08:12:24.572Z</lastmod>
+</url>
+<url>
+<loc>http://localhost:3000/hi/partners</loc>
+<xhtml:link rel="alternate" hreflang="mr" href="http://localhost:3000/mr/partners" />
+<xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/partners" />
+<xhtml:link rel="alternate" hreflang="hi" href="http://localhost:3000/hi/partners" />
+<lastmod>2026-12-03T08:12:24.572Z</lastmod>
+</url>
+<url>
+<loc>http://localhost:3000/hi/join</loc>
+<xhtml:link rel="alternate" hreflang="mr" href="http://localhost:3000/mr/join" />
+<xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/join" />
+<xhtml:link rel="alternate" hreflang="hi" href="http://localhost:3000/hi/join" />
+<lastmod>2026-12-03T08:12:24.572Z</lastmod>
+</url>
+<url>
+<loc>http://localhost:3000/hi/contact</loc>
+<xhtml:link rel="alternate" hreflang="mr" href="http://localhost:3000/mr/contact" />
+<xhtml:link rel="alternate" hreflang="en" href="http://localhost:3000/en/contact" />
+<xhtml:link rel="alternate" hreflang="hi" href="http://localhost:3000/hi/contact" />
+<lastmod>2026-12-03T08:12:24.572Z</lastmod>
+</url>
+</urlset>

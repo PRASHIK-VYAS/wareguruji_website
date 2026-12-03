@@ -1,5 +1,8 @@
 import { MetadataRoute } from 'next';
 import { env } from '@/config/env';
+
+export const dynamic = 'force-static';
+
 const locales = ['mr', 'en', 'hi'];
 const paths = ['', '/about', '/jalindarnagar', '/wablewadi', '/vision-mission', '/pillars', '/schools', '/map', '/gallery', '/news', '/academy', '/partners', '/join', '/contact'];
 export default function sitemap(): MetadataRoute.Sitemap {

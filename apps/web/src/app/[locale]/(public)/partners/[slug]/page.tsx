@@ -1,9 +1,15 @@
+import { notFound } from 'next/navigation';
 import { setRequestLocale } from 'next-intl/server';
 import { apiGet } from '@/lib/api-client';
+
+export function generateStaticParams() {
+  return [{ slug: '__placeholder__' }];
+}
 
 export default async function Page({ params }: { params: Promise<{ locale: string; slug: string }> }) {
   const { locale, slug } = await params;
   setRequestLocale(locale);
+  if (slug === '__placeholder__') notFound();
   let p: any = { name: slug, description: '', projects: [] };
   try { p = await apiGet(`/partners/${slug}`, locale); } catch {}
   return (

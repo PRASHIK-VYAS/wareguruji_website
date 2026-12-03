@@ -1,7 +1,12 @@
 import Image from 'next/image';
+import { notFound } from 'next/navigation';
 import { setRequestLocale } from 'next-intl/server';
 import { Link } from '@/lib/i18n/routing';
 import { apiGet } from '@/lib/api-client';
+
+export function generateStaticParams() {
+  return [{ slug: '__placeholder__' }];
+}
 
 export default async function Page({
   params,
@@ -10,6 +15,7 @@ export default async function Page({
 }) {
   const { locale, slug } = await params;
   setRequestLocale(locale);
+  if (slug === '__placeholder__') notFound();
   let post: any = null;
   try {
     post = await apiGet(`/news/${slug}`, locale);

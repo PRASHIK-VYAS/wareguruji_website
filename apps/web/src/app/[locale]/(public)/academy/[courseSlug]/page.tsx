@@ -1,6 +1,11 @@
+import { notFound } from 'next/navigation';
 import { setRequestLocale } from 'next-intl/server';
 import { apiGet } from '@/lib/api-client';
 import { pickLocalized } from '@wareguruji/shared';
+
+export function generateStaticParams() {
+  return [{ courseSlug: '__placeholder__' }];
+}
 
 export default async function Page({
   params,
@@ -9,6 +14,7 @@ export default async function Page({
 }) {
   const { locale, courseSlug } = await params;
   setRequestLocale(locale);
+  if (courseSlug === '__placeholder__') notFound();
   const lang = locale as 'mr' | 'en' | 'hi';
   let course: any = { title: courseSlug, description: '', modules: [], sessions: [] };
   try {

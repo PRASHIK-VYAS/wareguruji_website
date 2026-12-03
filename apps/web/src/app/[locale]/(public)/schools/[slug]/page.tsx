@@ -1,8 +1,13 @@
+import { notFound } from 'next/navigation';
 import { setRequestLocale } from 'next-intl/server';
 import { apiGet } from '@/lib/api-client';
 import { SectionHeading } from '@/components/ui/section-heading';
 import { Button } from '@/components/ui/button';
 import { Link } from '@/lib/i18n/routing';
+
+export function generateStaticParams() {
+  return [{ slug: '__placeholder__' }];
+}
 
 export default async function Page({
   params,
@@ -11,6 +16,7 @@ export default async function Page({
 }) {
   const { locale, slug } = await params;
   setRequestLocale(locale);
+  if (slug === '__placeholder__') notFound();
   let school: any = null;
   try {
     school = await apiGet(`/schools/${slug}`, locale);
