@@ -1,18 +1,24 @@
-import { getTranslations } from 'next-intl/server';
+'use client';
+
+import { useEffect, useState } from 'react';
+import { useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/lib/i18n/routing';
 import { Button } from '@/components/ui/button';
 import { SectionHeading } from '@/components/ui/section-heading';
 import { apiGet } from '@/lib/api-client';
 import { MaharashtraMap } from '@/features/map/maharashtra-map';
 
-export async function MapSection({ locale }: { locale: string }) {
-  const t = await getTranslations({ locale, namespace: 'map' });
-  let schools: any[] = [];
-  try {
-    schools = await apiGet('/schools', locale);
-  } catch {
-    schools = [];
-  }
+export function MapSection({ locale: localeProp }: { locale: string }) {
+  const locale = useLocale() || localeProp;
+  const t = useTranslations('map');
+  const [schools, setSchools] = useState<any[]>([]);
+
+  useEffect(() => {
+    apiGet<any[]>('/schools', locale)
+      .then((rows) => setSchools(rows || []))
+      .catch(() => setSchools([]));
+  }, [locale]);
+
   return (
     <section className="bg-green-50 px-6 py-20 md:px-10">
       <div className="mx-auto max-w-7xl">
