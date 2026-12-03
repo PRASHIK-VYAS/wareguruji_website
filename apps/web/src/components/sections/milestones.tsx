@@ -9,26 +9,50 @@ import ScrollStack, { ScrollStackItem } from '@/components/react-bits/scroll-sta
 
 type Milestone = { id: string; yearLabel: string; title: string; body: string; imageUrl?: string | null };
 
+const FALLBACK_MILESTONES: Milestone[] = [
+  {
+    id: 'fallback-1',
+    yearLabel: '1996–2001',
+    title: 'Gardare Wadi',
+    body: 'New one-teacher school under a tree; land from villagers; children and village made vegetarian and addiction-free.',
+    imageUrl: '/images/schools/school-3.jpg',
+  },
+  {
+    id: 'fallback-2',
+    yearLabel: '2001–2012',
+    title: 'Jategaon Khurd',
+    body: 'School became a garden; scholarship tradition resumed; seven acres; solar light in 2005; large-scale tree planting.',
+    imageUrl: '/images/schools/school-1.jpg',
+  },
+  {
+    id: 'fallback-3',
+    yearLabel: '2012–2022',
+    title: 'Wablewadi ZP',
+    body: 'First Zero Energy School; OJAS recognition; 2500+ waitlist; tablet school and innovations.',
+    imageUrl: '/images/schools/school-2.jpg',
+  },
+  {
+    id: 'fallback-4',
+    yearLabel: '2022–',
+    title: 'Jalindarnagar ZP',
+    body: 'International standard in seven months; skill school announcement by Dr. Vijay Bhatkar; next version of Wablewadi.',
+    imageUrl: '/images/hero/jalindarnagar.jpg',
+  },
+];
+
 export function Milestones({ title, locale: localeProp }: { title: string; locale: string }) {
   const locale = useLocale() || localeProp;
-  const [items, setItems] = useState<Milestone[]>([]);
+  const [items, setItems] = useState<Milestone[]>(FALLBACK_MILESTONES);
 
   useEffect(() => {
     getApiClient(locale)
       .get<Milestone[]>('/milestones')
-      .then((r) => setItems(r.data || []))
-      .catch(() => setItems([]));
+      .then((r) => {
+        const next = r.data || [];
+        setItems(next.length ? next : FALLBACK_MILESTONES);
+      })
+      .catch(() => setItems(FALLBACK_MILESTONES));
   }, [locale]);
-
-  if (!items.length) {
-    return (
-      <section className="bg-cream-100 px-6 py-20 md:px-10">
-        <div className="mx-auto max-w-5xl">
-          <SectionHeading title={title} />
-        </div>
-      </section>
-    );
-  }
 
   return (
     <section className="relative bg-gradient-to-b from-cream-100 via-green-50 to-cream-50 py-16 md:py-20">
