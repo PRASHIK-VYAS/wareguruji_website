@@ -4,12 +4,11 @@ import createNextIntlPlugin from 'next-intl/plugin';
 const withNextIntl = createNextIntlPlugin('./src/lib/i18n/request.ts');
 
 const nextConfig: NextConfig = {
+  output: 'export',
+  distDir: 'dist',
+  trailingSlash: true,
   images: {
-    remotePatterns: [
-      { protocol: 'https', hostname: 'wareguruji.com' },
-      { protocol: 'https', hostname: '**.wareguruji.com' },
-      { protocol: 'http', hostname: 'localhost' },
-    ],
+    unoptimized: true,
   },
   transpilePackages: ['@wareguruji/shared', '@wareguruji/api-client', '@wareguruji/i18n'],
 };
