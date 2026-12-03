@@ -20,3 +20,4 @@ uploads
 public/sw.js
 public/sw.js.map
 public/workbox-*.js
+apps/web/public/videos/*.mp4
