@@ -45,7 +45,7 @@ export function Navbar() {
     <header className="pointer-events-none fixed inset-x-0 top-0 z-50 p-3 md:p-5">
       <div
         className={cn(
-          'pointer-events-auto mx-auto flex max-w-[92rem] items-center justify-between gap-3 rounded-pill border px-4 py-2.5 shadow-soft transition-colors duration-300 md:px-7',
+          'pointer-events-auto mx-auto grid max-w-[92rem] grid-cols-[auto_1fr_auto] items-center gap-3 rounded-pill border px-4 py-2.5 shadow-soft transition-colors duration-300 md:px-7',
           scrolled ? 'border-ink-900/80 bg-ink-900' : 'border-ink-900/60 bg-ink-900/95',
         )}
       >
@@ -58,52 +58,54 @@ export function Navbar() {
           />
         </Link>
 
-        <nav className="hidden flex-1 items-center justify-center gap-5 xl:flex 2xl:gap-7">
+        <nav className="hidden items-center justify-center gap-4 lg:flex xl:gap-7">
           {publicNav.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className="whitespace-nowrap text-[13px] font-medium text-white/75 transition hover:text-white"
+              className="whitespace-nowrap text-[16px] font-medium text-white/75 transition hover:text-white"
             >
               {t(item.key)}
             </Link>
           ))}
         </nav>
 
-        <div className="hidden items-center gap-2 lg:flex">
-          <a
-            href={drive.videosUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="rounded-pill border border-white/15 px-3 py-1.5 text-xs font-medium text-white/85 hover:border-white/40"
-          >
-            {t('videos')}
-          </a>
-          <a
-            href={drive.documentsUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="rounded-pill border border-white/15 px-3 py-1.5 text-xs font-medium text-white/85 hover:border-white/40"
-          >
-            {t('documents')}
-          </a>
-          <LanguageSwitch />
-          <Button asChild variant="outline">
-            <Link href="/login">{t('account')}</Link>
-          </Button>
-          <Button asChild variant="saffron" withArrow>
-            <Link href="/join">{t('join')}</Link>
-          </Button>
-        </div>
+        <div className="flex items-center justify-end gap-2 justify-self-end">
+          <div className="hidden items-center gap-2 lg:flex">
+            <a
+              href={drive.videosUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="rounded-pill border border-white/15 px-3 py-1.5 text-xs font-medium text-white/85 hover:border-white/40"
+            >
+              {t('videos')}
+            </a>
+            <a
+              href={drive.documentsUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="rounded-pill border border-white/15 px-3 py-1.5 text-xs font-medium text-white/85 hover:border-white/40"
+            >
+              {t('documents')}
+            </a>
+            <LanguageSwitch />
+            <Button asChild variant="outline">
+              <Link href="/login">{t('account')}</Link>
+            </Button>
+            <Button asChild variant="saffron" withArrow>
+              <Link href="/join">{t('join')}</Link>
+            </Button>
+          </div>
 
-        <button
-          type="button"
-          className="rounded-full p-2 text-white lg:hidden"
-          onClick={() => setOpen((v) => !v)}
-          aria-label="Menu"
-        >
-          {open ? <X /> : <Menu />}
-        </button>
+          <button
+            type="button"
+            className="rounded-full p-2 text-white lg:hidden"
+            onClick={() => setOpen((v) => !v)}
+            aria-label="Menu"
+          >
+            {open ? <X /> : <Menu />}
+          </button>
+        </div>
       </div>
 
       {open ? (
