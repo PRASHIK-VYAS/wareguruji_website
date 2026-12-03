@@ -294,6 +294,23 @@ async function seedBase() {
               'School is a place of living, learning, achieving, growing and earning.',
               'स्कूल जीवन, सीखने, हासिल करने, बढ़ने और कमाने की जगह है।',
             ),
+            slides: [
+              { type: 'video', src: '/videos/hero.mp4', poster: '/images/hero/jalindarnagar.jpg' },
+              { type: 'image', src: '/images/hero/jalindarnagar.jpg', alt: 'Jalindarnagar' },
+              { type: 'image', src: '/images/schools/school-1.jpg', alt: 'School campus' },
+              { type: 'image', src: '/images/schools/school-2.jpg', alt: 'Learning together' },
+              { type: 'image', src: '/images/schools/school-3.jpg', alt: 'Village school' },
+            ],
+            ticker: {
+              enabled: true,
+              message: L(
+                'मिशन रयतेची शाळा: गावातील शाळांसाठी सामील व्हा — वेळेवर अपडेट, लिंक्स आणि सूचना मिळवा.',
+                'Join Mission Raytechi Shala — get updates, links, and school-building notifications on your phone.',
+                'मिशन रयतेची शाळा से जुड़ें — अपडेट, लिंक और सूचनाएँ सीधे अपने फ़ोन पर पाएँ।',
+              ),
+              ctaLabel: L('सामील व्हा', 'Join Now', 'जुड़ें'),
+              ctaHref: '/join',
+            },
           },
         },
         {

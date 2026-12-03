@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { Facebook, Instagram, Mail, Phone, Youtube } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { Link } from '@/lib/i18n/routing';
@@ -16,95 +17,130 @@ const socials = [
   { href: 'https://www.facebook.com', label: 'Facebook', Icon: Facebook },
 ] as const;
 
+const columns = [
+  {
+    title: 'Mission',
+    links: [
+      { href: '/about', label: 'About' },
+      { href: '/jalindarnagar', label: 'Jalindarnagar' },
+      { href: '/wablewadi', label: 'Wablewadi' },
+      { href: '/vision-mission', label: 'Vision & Mission' },
+      { href: '/map', label: 'Map' },
+    ],
+  },
+  {
+    title: 'Schools',
+    links: [
+      { href: '/schools', label: 'All schools' },
+      { href: '/pillars', label: 'Five pillars' },
+      { href: '/join', label: 'Join a school' },
+    ],
+  },
+  {
+    title: 'Media',
+    links: [
+      { href: '/gallery', label: 'Gallery' },
+      { href: '/news', label: 'News' },
+      { href: '/#videos', label: 'Videos' },
+    ],
+  },
+  {
+    title: 'Partners',
+    links: [
+      { href: '/partners', label: 'Partners & CSR' },
+      { href: '/academy', label: 'Academy' },
+    ],
+  },
+  {
+    title: 'Support',
+    links: [
+      { href: '/join', label: 'Join the mission' },
+      { href: '/contact', label: 'Contact' },
+      { href: '/contact#privacy', label: 'Privacy' },
+      { href: '/login', label: 'Account' },
+    ],
+  },
+] as const;
+
 export function Footer() {
   const t = useTranslations('footer');
-  const nav = useTranslations('nav');
 
   return (
-    <footer className="relative border-t border-border bg-white px-6 pb-24 pt-14 md:px-10">
-      <div className="mx-auto flex max-w-7xl flex-col gap-8">
+    <footer className="relative border-t border-green-900/20 bg-ink-900 px-6 pb-24 pt-14 text-white md:px-10">
+      <div className="mx-auto flex max-w-7xl flex-col gap-12">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-start lg:justify-between">
-          <div className="max-w-xl space-y-5">
-            <p className="font-heading text-2xl font-semibold tracking-tight text-ink-900 md:text-3xl">
-              wareguruji.com
+          <div className="max-w-md space-y-5">
+            <Link href="/" className="relative block h-14 w-48" aria-label="wareguruji">
+              <Image src="/images/brand/logo.svg" alt="Ware Guruji" fill className="object-contain object-left" />
+            </Link>
+            <p className="text-sm leading-relaxed text-white/70 md:text-base">
+              Mission Raytechi Shala — village ZP schools as places of living, learning, achieving, growing and
+              earning.
             </p>
-
-            <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-6 sm:gap-y-3">
-              <a
-                href={PHONE_HREF}
-                className="inline-flex items-center gap-2.5 text-base text-ink-700 transition hover:text-green-700"
-              >
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-border bg-cream-50 text-green-700">
-                  <Phone className="h-4 w-4" aria-hidden />
-                </span>
-                <span>{PHONE_DISPLAY}</span>
+            <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-x-6">
+              <a href={PHONE_HREF} className="inline-flex items-center gap-2.5 text-sm text-white/85 transition hover:text-saffron-300">
+                <Phone className="h-4 w-4 text-saffron-400" aria-hidden />
+                {PHONE_DISPLAY}
               </a>
-              <a
-                href={EMAIL_HREF}
-                className="inline-flex items-center gap-2.5 text-base text-ink-700 transition hover:text-green-700"
-              >
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-border bg-cream-50 text-green-700">
-                  <Mail className="h-4 w-4" aria-hidden />
-                </span>
+              <a href={EMAIL_HREF} className="inline-flex items-center gap-2.5 text-sm text-white/85 transition hover:text-saffron-300">
+                <Mail className="h-4 w-4 text-saffron-400" aria-hidden />
                 <span className="break-all">{EMAIL}</span>
               </a>
             </div>
-
-            <a
-              href="https://wa.me/918668515224"
-              className="inline-flex items-center gap-2 rounded-pill bg-green-700 px-5 py-2.5 text-base font-medium text-white shadow-card transition hover:bg-ink-900"
-            >
-              WhatsApp
-            </a>
+            <div className="flex flex-wrap items-center gap-3">
+              <Link
+                href="/join"
+                className="inline-flex items-center rounded-pill bg-saffron-500 px-5 py-2.5 text-sm font-semibold text-ink-900 transition hover:bg-saffron-400"
+              >
+                Join the mission
+              </Link>
+              <a
+                href="https://wa.me/918668515224"
+                className="inline-flex items-center rounded-pill border border-white/20 px-5 py-2.5 text-sm font-medium text-white transition hover:border-white/50"
+              >
+                WhatsApp
+              </a>
+            </div>
           </div>
 
-          <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:gap-10">
-            <nav className="flex flex-wrap gap-x-6 gap-y-3 text-base text-ink-700">
-              <Link href="/about" className="transition hover:text-green-700">
-                {nav('about')}
-              </Link>
-              <Link href="/join" className="transition hover:text-green-700">
-                {nav('join')}
-              </Link>
-              <Link href="/contact" className="transition hover:text-green-700">
-                {nav('contact')}
-              </Link>
-              <Link href="/partners" className="transition hover:text-green-700">
-                {nav('partners')}
-              </Link>
-              <Link href="/academy" className="transition hover:text-green-700">
-                {nav('training')}
-              </Link>
-              <Link href="/contact#privacy" className="transition hover:text-green-700">
-                {t('privacy')}
-              </Link>
-            </nav>
-            <LanguageSwitch />
+          <div className="grid flex-1 grid-cols-2 gap-8 sm:grid-cols-3 lg:grid-cols-5 lg:gap-6">
+            {columns.map((col) => (
+              <div key={col.title}>
+                <p className="mb-3 text-sm font-semibold tracking-wide text-white">{col.title}</p>
+                <ul className="space-y-2">
+                  {col.links.map((link) => (
+                    <li key={link.href + link.label}>
+                      <Link href={link.href} className="text-sm text-white/65 transition hover:text-saffron-300">
+                        {link.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
         </div>
 
-        <div className="w-full overflow-hidden py-2" aria-hidden>
-          <p className="select-none whitespace-nowrap text-center font-heading text-[18vw] font-bold leading-none tracking-tighter text-ink-900/10 md:text-[14vw] lg:text-[12vw]">
+        <div className="w-full overflow-hidden py-1" aria-hidden>
+          <p className="select-none whitespace-nowrap text-center font-heading text-[18vw] font-bold leading-none tracking-tighter text-saffron-500/15 md:text-[14vw] lg:text-[12vw]">
             wareguruji
           </p>
         </div>
 
-        <div className="flex flex-col gap-5 border-t border-border pt-5 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-sm text-ink-600">{t('rights')}</p>
-          <div className="flex flex-wrap items-center gap-5">
+        <div className="flex flex-col gap-5 border-t border-white/10 pt-5 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-sm text-white/55">{t('rights')}</p>
+          <div className="flex flex-wrap items-center gap-4">
+            <LanguageSwitch />
             {socials.map(({ href, label, Icon }) => (
               <a
                 key={label}
                 href={href}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 text-sm font-medium text-ink-800 transition hover:text-green-700"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/20 text-white/80 transition hover:border-saffron-400 hover:text-saffron-300"
                 aria-label={label}
               >
-                <span className="flex h-8 w-8 items-center justify-center rounded-full border border-border bg-cream-50 text-green-700">
-                  <Icon className="h-4 w-4" aria-hidden />
-                </span>
-                <span>{label}</span>
+                <Icon className="h-4 w-4" aria-hidden />
               </a>
             ))}
           </div>

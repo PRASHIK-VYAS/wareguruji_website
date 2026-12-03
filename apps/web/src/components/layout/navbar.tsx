@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Image from 'next/image';
 import { Menu, X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { Link } from '@/lib/i18n/routing';
@@ -48,14 +49,14 @@ export function Navbar() {
           scrolled ? 'border-ink-900/80 bg-ink-900' : 'border-ink-900/60 bg-ink-900/95',
         )}
       >
-        <Link href="/" className="flex shrink-0 items-center gap-2 font-heading text-base font-semibold text-white md:text-lg">
-          <span
-            aria-hidden
-            className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-green-700 text-xs text-white"
-          >
-            ◆
-          </span>
-          wareguruji<span className="text-saffron-300">.com</span>
+        <Link href="/" className="relative flex h-9 w-[7.5rem] shrink-0 items-center md:h-10 md:w-36" aria-label="wareguruji">
+          <Image
+            src="/images/brand/logo.svg"
+            alt="Ware Guruji"
+            fill
+            className="object-contain object-left"
+            priority
+          />
         </Link>
 
         <nav className="hidden flex-1 items-center justify-center gap-5 xl:flex 2xl:gap-7">

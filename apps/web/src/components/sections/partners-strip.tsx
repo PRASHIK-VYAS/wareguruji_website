@@ -129,9 +129,6 @@ export function PartnersStrip({ locale: localeProp }: { locale: string }) {
       </div>
 
       <div className="partners-marquee relative mt-10 overflow-hidden">
-        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-20 bg-gradient-to-r from-ink-900 via-ink-900/80 to-transparent md:w-32" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-20 bg-gradient-to-l from-ink-900 via-ink-900/80 to-transparent md:w-32" />
-
         <div className="flex flex-col gap-3 py-2 md:gap-4">
           {rows.map((row, i) => (
             <MarqueeRow

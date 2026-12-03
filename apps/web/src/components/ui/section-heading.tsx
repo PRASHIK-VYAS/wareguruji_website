@@ -25,7 +25,7 @@ export function SectionHeading({
         {after}
       </>
     );
-  } // accent words render violet on light / light-violet on dark
+  } // accent words render village green on light / saffron on dark
   return (
     <div className={cn('max-w-3xl', className)}>
       {eyebrow ? (

@@ -55,15 +55,17 @@ export function VisionCards({ locale: localeProp }: { locale: string }) {
                 onFocus={() => setActive(i)}
                 onClick={() => setActive(i)}
                 tabIndex={0}
-                className={cn(
-                  'group cursor-pointer rounded-xl border p-6 text-left transition duration-300 shadow-card',
-                  open
-                    ? 'border-transparent bg-ink-900 text-white shadow-soft md:scale-[1.02]'
-                    : 'border-border bg-white text-ink-900 hover:border-green-700/40',
-                )}
+                className="group cursor-pointer rounded-xl border border-border bg-white p-6 text-left text-ink-900 shadow-card transition duration-300 hover:border-green-700/40 hover:shadow-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-700"
               >
-                <h3 className="font-heading text-xl font-semibold">{c.title}</h3>
-                <p className={cn('mt-3 text-sm', open ? 'text-cream-100/70' : 'text-ink-600')}>{c.short}</p>
+                <h3
+                  className={cn(
+                    'font-heading text-xl font-semibold transition-colors duration-300',
+                    open ? 'text-saffron-500' : 'text-ink-900 group-hover:text-saffron-500',
+                  )}
+                >
+                  {c.title}
+                </h3>
+                <p className="mt-3 text-sm text-ink-600">{c.short}</p>
                 <div
                   className={cn(
                     'grid transition-all duration-300',
@@ -71,7 +73,7 @@ export function VisionCards({ locale: localeProp }: { locale: string }) {
                   )}
                 >
                   <div className="overflow-hidden">
-                    <p className={cn('text-sm leading-relaxed', open ? 'text-white/95' : 'text-ink-600')}>{c.body}</p>
+                    <p className="text-sm leading-relaxed text-ink-600">{c.body}</p>
                   </div>
                 </div>
               </article>

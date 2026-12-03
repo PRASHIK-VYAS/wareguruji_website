@@ -20,8 +20,8 @@ body {
   @apply bg-cream-50 font-body text-ink-900 antialiased;
   line-height: 1.65;
   background-image:
-    radial-gradient(circle at 12% 0%, rgba(109, 59, 219, 0.05), transparent 32%),
-    radial-gradient(circle at 88% 8%, rgba(109, 59, 219, 0.04), transparent 28%);
+    radial-gradient(circle at 12% 0%, rgba(32, 96, 56, 0.06), transparent 32%),
+    radial-gradient(circle at 88% 8%, rgba(224, 136, 24, 0.05), transparent 28%);
 }
 
 h1,
@@ -71,11 +71,79 @@ h4 {
   animation-play-state: paused;
 }
 
+.hero-ticker:hover .animate-marquee-left {
+  animation-play-state: paused;
+}
+
+@keyframes marquee-up {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-50%);
+  }
+}
+
+.animate-marquee-up {
+  animation-name: marquee-up;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee-left,
-  .animate-marquee-right {
+  .animate-marquee-right,
+  .animate-marquee-up {
     animation: none;
   }
+}
+
+.gallery-voices-masonry .masonry__card {
+  background: #fff;
+  box-shadow: 0 12px 28px -18px rgba(31, 82, 51, 0.35);
+  overflow: hidden;
+}
+
+.gallery-voices-masonry .masonry__card img {
+  border-radius: inherit;
+}
+
+.hero-carousel {
+  min-height: calc(78vh - 3rem);
+}
+
+.hero-media-carousel.carousel-container {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  max-width: none !important;
+  height: 100%;
+  gap: 0;
+}
+
+.hero-media-carousel .carousel-stage,
+.hero-media-carousel .carousel-viewport {
+  height: 100% !important;
+  min-height: 100%;
+}
+
+.hero-media-carousel .carousel-slide {
+  height: 100% !important;
+}
+
+.hero-media-carousel .carousel-controls {
+  position: absolute;
+  bottom: 1rem;
+  z-index: 20;
+  width: auto !important;
+}
+
+.video-carousel .carousel-dot.is-active .carousel-dot-mark {
+  background: #1f5233;
+}
+
+.video-carousel .carousel-arrow {
+  color: #1f5233;
 }
 
 /* Home-only typography bump + Baloo 2 display */

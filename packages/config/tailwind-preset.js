@@ -6,33 +6,33 @@ module.exports = {
     extend: {
       colors: {
         green: {
-          900: '#17161a',
-          800: '#201f25',
-          700: '#6d3bdb',
-          600: '#6d3bdb',
-          500: '#7b52e0',
-          100: '#efeafb',
-          50: '#f7f5fd',
+          900: '#1f5233',
+          800: '#1f5233',
+          700: '#24603a',
+          600: '#24603a',
+          500: '#2a7a48',
+          100: '#e8f2eb',
+          50: '#f3f8f4',
         },
         saffron: {
-          500: '#6d3bdb',
-          300: '#b79bff',
-          100: '#efeafb',
+          500: '#e08a1d',
+          300: '#f0b45a',
+          100: '#fde9cc',
         },
         cream: {
-          50: '#f4f2fb',
-          100: '#ece9f6',
+          50: '#f7f5ee',
+          100: '#efece3',
         },
         ink: {
-          900: '#17161a',
-          800: '#25242b',
-          700: '#35343d',
-          600: '#6b6a75',
+          900: '#1f5233',
+          800: '#244a32',
+          700: '#3d5c45',
+          600: '#5c7263',
         },
-        border: '#eceaf3',
-        track: '#ece9f4',
+        border: '#e5e2d8',
+        track: '#ebe8de',
         rust: {
-          700: '#4b4a55',
+          700: '#8a5a2b',
         },
       },
       fontFamily: {
@@ -46,8 +46,8 @@ module.exports = {
         pill: '9999px',
       },
       boxShadow: {
-        soft: '0 20px 45px rgba(23, 22, 26, 0.1)',
-        card: '0 10px 30px rgba(23, 22, 26, 0.06)',
+        soft: '0 20px 45px rgba(31, 82, 51, 0.12)',
+        card: '0 10px 30px rgba(31, 82, 51, 0.08)',
       },
       lineHeight: {
         deavanagari: '1.65',
